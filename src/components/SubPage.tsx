@@ -18,7 +18,7 @@ export default function SubPage({ current, children, detail = false }: {
       </Link>
       <nav aria-label="Primary">
         {["works","blog","contact"].map((path,i) =>
-          <a key={path} href={"/"+path} aria-current={current === "/"+path ? "page" : undefined}>
+          <Link key={path} href={"/"+path} aria-current={current === "/"+path ? "page" : undefined}>
             {["work","writing","contact"][i]}
           </Link>)}
       </nav>
@@ -37,5 +37,6 @@ export default function SubPage({ current, children, detail = false }: {
     </div>
   </div>;
 }
+
 
 

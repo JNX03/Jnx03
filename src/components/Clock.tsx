@@ -27,7 +27,7 @@ export default function Clock() {
     let interval: ReturnType<typeof setInterval>;
     const timeout = setTimeout(
       () => {
-        const first = requestAnimationFrame(() => setTime(now()));
+        setTime(now());
         interval = setInterval(() => setTime(now()), 1000);
       },
       1000 - (Date.now() % 1000)
@@ -42,4 +42,5 @@ export default function Clock() {
 
   return <span suppressHydrationWarning>{time}</span>;
 }
+
 
