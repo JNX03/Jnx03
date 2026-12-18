@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/StaticLink";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { AWARDS, CVES, PAPER, SITE, SOCIALS, STACK, TIMELINE } from "@/lib/data";

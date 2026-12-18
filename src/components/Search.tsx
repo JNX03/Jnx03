@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/StaticLink";
 import Icon from "./Icon";
 import { thaiPages, thaiWorks } from "@/lib/thai";
 import { showcase } from "@/lib/showcase";
@@ -11,7 +10,6 @@ import { PAGES } from "@/lib/data";
 type Result = { type: "page" | "project"; title: string; href: string };
 
 export default function Search({thai=false}: {thai?:boolean}) {
-  const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
@@ -33,11 +31,6 @@ export default function Search({thai=false}: {thai?:boolean}) {
     if (!q) return [];
     return index.filter((item) => item.title.toLowerCase().includes(q)).slice(0, 8);
   }, [query, index]);
-
-  // Prefetch internal pages up front so a result click is instant, not just fast-ish.
-  useEffect(() => {
-    for (const p of thai ? thaiPages : PAGES) router.prefetch(p.href);
-  }, [router,thai]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -73,7 +66,7 @@ export default function Search({thai=false}: {thai?:boolean}) {
     if (result.href.startsWith("http")) {
       window.open(result.href, "_blank", "noreferrer");
     } else {
-      router.push(result.href);
+      window.location.assign(result.href);
     }
   }
 

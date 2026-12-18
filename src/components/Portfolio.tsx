@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/StaticLink";
 import Experience from "@/components/Experience";
 import Entrance from "@/components/Entrance";
 import Latest from "@/components/Latest";

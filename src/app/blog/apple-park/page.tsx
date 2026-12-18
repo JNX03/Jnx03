@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/StaticLink";
 import SubPage from "@/components/SubPage";
 import JsonLd from "@/components/JsonLd";
 import Icon, { type IconName } from "@/components/Icon";

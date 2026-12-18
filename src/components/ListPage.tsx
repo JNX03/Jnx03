@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/StaticLink";
 import SubPage from "./SubPage";
 
 export type Item = {

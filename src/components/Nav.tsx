@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/StaticLink";
 import { PAGES } from "@/lib/data";
 
 // Shorter labels than the page titles, so the whole nav fits one line.

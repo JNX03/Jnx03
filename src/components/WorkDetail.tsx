@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/StaticLink";
 import { PAPER } from "@/lib/data";
 import type { Work } from "@/lib/showcase";
 import { WorkTitle } from "./ProjectList";
