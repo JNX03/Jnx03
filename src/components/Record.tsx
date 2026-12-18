@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 
 const video = "HPZQQFmPoGs";
 
-export default function Record() {
+export default function Record({thai=false}: {thai?:boolean}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   return <>
@@ -13,7 +13,7 @@ export default function Record() {
         setOpen(true);
         dialog.current?.showModal();
       }}>
-        <span className="caption">On repeat</span>
+        <span className="caption">{thai ? "เพลงที่ฟังบ่อย" : "On repeat"}</span>
         <strong lang="ja">彼方</strong>
         FictionJunction
         <span className="vinyl" aria-hidden="true"><span>★ SIDE A ★</span></span>
@@ -26,8 +26,8 @@ export default function Record() {
         src={`https://www.youtube-nocookie.com/embed/${video}?autoplay=1`}
         allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />}
       <div>
-        <a href={"https://www.youtube.com/watch?v="+video} target="_blank" rel="noreferrer">Watch on YouTube ↗</a>
-        <button onClick={() => dialog.current?.close()}>Close</button>
+        <a href={"https://www.youtube.com/watch?v="+video} target="_blank" rel="noreferrer">{thai ? "ดูบน YouTube" : "Watch on YouTube"} ↗</a>
+        <button onClick={() => dialog.current?.close()}>{thai ? "ปิด" : "Close"}</button>
       </div>
     </dialog>
   </>;

@@ -1,6 +1,6 @@
 "use client";
 
-export default function Theme() {
+export default function Theme({thai=false}: {thai?:boolean}) {
   function toggle() {
     const root = document.documentElement;
     const next = root.dataset.theme === "dark" ? "light" : "dark";
@@ -10,6 +10,6 @@ export default function Theme() {
   }
 
   return <button className="theme" aria-label="Switch theme" onClick={toggle}>
-    <span>dark</span><span>light</span>
+    <span>{thai ? "โหมดมืด" : "dark"}</span><span>{thai ? "โหมดสว่าง" : "light"}</span>
   </button>;
 }

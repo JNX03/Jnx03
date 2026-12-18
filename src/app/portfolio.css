@@ -244,3 +244,14 @@ a.line:hover { background:var(--accent) }
   .job-pop { position:static; translate:none; width:min(100%,320px); padding:8px 0 }
 }
 
+
+.language { display:inline-block; color:var(--fg); background:var(--surface); padding:6px 14px; border-radius:22px; font-size:14px; font-weight:650 }
+.profile .language { position:absolute; right:0; top:0 }
+.language:hover { background:var(--yellow); color:#4a3300 }
+.home:lang(th), .inner:lang(th) { font-family:Allo,var(--font-thai),sans-serif; line-height:1.65 }
+:lang(th) .caption { font-size:13px; letter-spacing:0 }
+:lang(th) .intro a { line-height:1.48 }
+:lang(th) .job strong { white-space:normal }
+:lang(th) .latest h3, :lang(th) .profile h1, :lang(th) .title-block h1 { line-height:1.35 }
+@media(max-width:860px) { .profile { position:relative; top:auto } }
+

@@ -94,7 +94,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           try { mode = localStorage.getItem('theme') || mode } catch {}
           const root = document.documentElement;
           root.dataset.theme = mode;
-          if (location.pathname === '/' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          if (location.pathname === '/th' || location.pathname.startsWith('/th/')) root.lang = 'th';
+          if (['/', '/th'].includes(location.pathname) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
             const requested = new URLSearchParams(location.search).get('entrance');
             const navigation = performance.getEntriesByType('navigation')[0];
             const returning = navigation?.type === 'back_forward' || document.referrer.startsWith(location.origin + '/');
