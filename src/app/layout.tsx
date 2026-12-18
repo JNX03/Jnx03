@@ -97,7 +97,23 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: `
           let mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
           try { mode = localStorage.getItem('theme') || mode } catch {}
-          document.documentElement.dataset.theme = mode;
+          const root = document.documentElement;
+          root.dataset.theme = mode;
+          if (location.pathname === '/' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const requested = new URLSearchParams(location.search).get('entrance');
+            let entrance = 'quick';
+            try {
+              if (!sessionStorage.getItem('visited')) entrance = 'full';
+              sessionStorage.setItem('visited', '1');
+            } catch {}
+            root.dataset.entrance = requested || entrance;
+            const finish = () => {
+              delete root.dataset.entrance;
+              for (const event of ['pointerdown','keydown','wheel']) removeEventListener(event, finish);
+            };
+            for (const event of ['pointerdown','keydown','wheel']) addEventListener(event, finish);
+            setTimeout(finish, 2400);
+          }
         ` }} />
       </head>
       <body>
@@ -109,4 +125,5 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </html>
   );
 }
+
 
