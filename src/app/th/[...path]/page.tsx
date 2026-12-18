@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { AWARDS, CVES, PAPER, SITE, SOCIALS, STACK, TIMELINE } from "@/lib/data";
@@ -82,7 +83,7 @@ function ApplePark() {
   return <article className="stack-sm">
     <div className="post-hero">{photo("tim-cook","จีนกับ Tim Cook ที่ Apple Park")}</div>
     <header className="post-head"><h1>{article.title}</h1><p>{article.sub}</p></header>
-    <p>ทุกปี Apple คัดเลือกผู้ชนะ Swift Student Challenge 350 คนจากทั่วโลก ในจำนวนนี้ 50 คนจะได้รับรางวัล Distinguished Winner และได้เดินทางไปคูเปอร์ติโน ปี 2026 ผมเป็นหนึ่งในนั้นจากผลงาน <a className="tu" href="/th/works/neuralia">Neuralia</a></p>
+    <p>ทุกปี Apple คัดเลือกผู้ชนะ Swift Student Challenge 350 คนจากทั่วโลก ในจำนวนนี้ 50 คนจะได้รับรางวัล Distinguished Winner และได้เดินทางไปคูเปอร์ติโน ปี 2026 ผมเป็นหนึ่งในนั้นจากผลงาน <Link className="tu" href="/th/works/neuralia">Neuralia</Link></p>
     <p>ผมทำแอปนี้ให้เด็กอายุ 13 ปีขึ้นไปได้ลองเรียนเรื่อง AI ผ่านแชตบอต ภาพเล่าเรื่อง และมินิเกม ตั้งแต่การเขียนพรอมต์ การประมวลผลและจำแนกภาพ ไปจนถึงการฝึกโมเดลของตัวเอง เรื่องต่อไปนี้คือสิ่งที่เกิดขึ้นหลังจากส่งผลงานไปแล้ว</p>
     <section className="card post-day"><h2>7 มิถุนายน · ได้เจอเพื่อนใหม่</h2>
       <p>วันแรก ผมได้เจอเพื่อนอีกหลายคนจากประเทศที่เคยเห็นชื่อแค่บนตารางคะแนน พวกเราต่างคนต่างใช้เวลาหลายเดือนอยู่กับ Xcode แล้วจู่ ๆ ก็ได้มายืนอยู่ด้วยกันที่นี่</p>
@@ -101,7 +102,7 @@ function ApplePark() {
     <div className="shots">{photo("engineer-talk","นำเสนอ Neuralia")}{photo("accessibility","กิจกรรมด้านการเข้าถึง")}</div>
     <div className="post-banner">{photo("hoodie-ring","มองอาคารวงแหวนจากสนามหญ้า")}</div>
     <p>ตอนทำ Neuralia ผมต้องคิดว่าจะเล่าเรื่อง AI อย่างไรให้เด็กอายุ 13 ปีอยากฟังจนจบ ที่ Apple Park ผมได้เรียนรู้ต่อว่าจะทำให้คนอื่นเข้าใจและใช้งานสิ่งที่เราสร้างได้อย่างไร ทั้งวิธีคิดแบบวิศวกร การนำเสนอ การรับคำแนะนำ และการเรียนรู้จากคนที่มาจากทั่วโลก</p>
-    <a className="tu" href="/th/blog">กลับไปหน้าบทความ</a>
+    <Link className="tu" href="/th/blog">กลับไปหน้าบทความ</Link>
   </article>;
 }
 

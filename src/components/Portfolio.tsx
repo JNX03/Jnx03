@@ -25,7 +25,7 @@ export function Portfolio({thai=false}: {thai?:boolean}) {
         <Language />
         <Sticker />
         <h1>{thai ? SITE.thaiName : SITE.fullName}</h1>
-        {thai ? <p className="intro">ผมชอบ <a href="/th/works">สร้างซอฟต์แวร์</a> ทำ <a href="/th/research">วิจัย</a> และ <a href="/th/blog">เขียน</a> เล่าสิ่งที่ได้เรียนรู้</p> : <p className="intro">
+        {thai ? <p className="intro">ผมชอบ <Link href="/th/works">สร้างซอฟต์แวร์</Link> ทำ <Link href="/th/research">วิจัย</Link> และ <Link href="/th/blog">เขียน</Link> เล่าสิ่งที่ได้เรียนรู้</p> : <p className="intro">
           I <Link href="/works">build software</Link>, do <a href="/research">research</a> and
           occasionally <a href="/blog">write</a> about it.
         </p>}
@@ -55,9 +55,9 @@ export function Portfolio({thai=false}: {thai?:boolean}) {
           </a>)}
         </section>
         {thai ? <section className="bio">
-          <h2 className="caption"><a href="/th/about">เกี่ยวกับผม</a></h2>
+          <h2 className="caption"><Link href="/th/about">เกี่ยวกับผม</Link></h2>
           <p>ผมชื่อจีน เป็นนักพัฒนาจากเชียงใหม่ สนใจ AI ความปลอดภัย การออกแบบ และการทำให้ทุกคนใช้เทคโนโลยีได้</p>
-          <p>ผมดูแล <a href="https://dekport.com">Dekport</a> ไปพร้อมกับเรียนชั้น ม.6 ที่โรงเรียนปรินส์รอยแยลส์วิทยาลัย ปี 2026 ผมได้รับรางวัล <a href="/th/works/neuralia">Distinguished Winner</a> จาก Apple ในโครงการ Swift Student Challenge</p>
+          <p>ผมดูแล <a href="https://dekport.com">Dekport</a> ไปพร้อมกับเรียนชั้น ม.6 ที่โรงเรียนปรินส์รอยแยลส์วิทยาลัย ปี 2026 ผมได้รับรางวัล <Link href="/th/works/neuralia">Distinguished Winner</Link> จาก Apple ในโครงการ Swift Student Challenge</p>
           <p>นอกเวลาเขียนโค้ด ผมแข่งหุ่นยนต์ FTC ถ่ายรูปจนจัดอัลบั้มไม่ทัน และชอบอ่านงานวิจัยแล้วลองแกะดูว่าของที่สนใจทำงานอย่างไร</p>
         </section> : <section className="bio">
           <h2 className="caption"><a href="/about">About me</a></h2>
