@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { PAGES, POSTS, SITE } from "@/lib/data";
 
+import { showcase } from "@/lib/showcase";
+
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -14,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
+    ...showcase.map(work => ({ url: SITE.url + work.path })),
     ...POSTS.map((post) => ({
       url: `${SITE.url}/blog/${post.slug}`,
       lastModified: new Date(post.date),
@@ -22,3 +25,4 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 }
+

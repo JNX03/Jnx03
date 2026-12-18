@@ -1,66 +1,37 @@
 import Image from "next/image";
-import Link from "next/link";
-import type { Project } from "@/lib/data";
+import { showcase, type Work } from "@/lib/showcase";
 
-export default function ProjectList({ projects }: { projects: Project[] }) {
-  return (
-    <div className="project-list">
-      {projects.map((p, i) => (
-        // Only the first couple of rows are reliably above the fold — the
-        // rest stay lazy so the browser isn't asked to preload every photo.
-        <ProjectRow key={p.title} project={p} priority={i < 2} />
-      ))}
+export function WorkTitle({ work, detail = false }: { work: Work; detail?: boolean }) {
+  const Heading = detail ? "h1" : "h3";
+  return <>
+    <div className="work-meta">
+      <span>{work.badge}</span>
+      <span>{work.year} · {work.tags[0]}</span>
     </div>
+    <Heading>{work.title}</Heading>
+    <p>{work.summary}</p>
+  </>;
+}
+
+export function Tile({ work }: { work: Work }) {
+  return (
+    <a href={work.path} data-tone={work.color} className="work-tile"
+      style={{viewTransitionName: work.slug}}>
+      <WorkTitle work={work} />
+      {work.shot && <Image src={work.shot} alt={work.alt ?? ""} width={1200} height={600}
+        priority={work === showcase[0]} />}
+    </a>
   );
 }
 
-function ProjectRow({ project, priority }: { project: Project; priority: boolean }) {
-  const body = (
-    <>
-      <div className="project-row-body">
-        <div className="row-body-split">
-          <h2>{project.title}</h2>
-          <div className="row-meta">{project.year}</div>
-        </div>
-        <p>{project.desc}</p>
-        <div className="project-tags">
-          {project.tags.map((tag) => (
-            <span key={tag} className="tag">
-              {tag}
-            </span>
-          ))}
-        </div>
-      </div>
-      {project.shot && (
-        <div className="project-row-media">
-          <Image
-            src={project.shot}
-            alt={project.alt ?? ""}
-            fill
-            sizes="(min-width: 640px) 320px, 45vw"
-            priority={priority}
-            className="project-row-img"
-          />
-        </div>
-      )}
-    </>
-  );
-
-  if (!project.href) {
-    return <div className="project-row">{body}</div>;
-  }
-
-  if (project.href.startsWith("/")) {
-    return (
-      <Link href={project.href} className="project-row">
-        {body}
-      </Link>
-    );
-  }
-
-  return (
-    <a href={project.href} target="_blank" rel="noreferrer" className="project-row">
-      {body}
-    </a>
-  );
+export default function ProjectList() {
+  return <>
+    <div className="gallery">
+      {showcase.slice(0,4).map(work => <Tile key={work.slug} work={work} />)}
+    </div>
+    <h2 className="caption">More projects</h2>
+    <div className="gallery smaller">
+      {showcase.slice(4).map(work => <Tile key={work.slug} work={work} />)}
+    </div>
+  </>;
 }

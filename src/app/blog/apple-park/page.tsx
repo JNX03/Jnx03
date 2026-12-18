@@ -91,7 +91,7 @@ const article = {
 
 export default function ApplePark() {
   return (
-    <SubPage current="/blog">
+    <SubPage current="/blog" detail>
       <article className="stack-sm">
         <div className="card card-flush">
           <div className="post-hero">
@@ -278,3 +278,4 @@ export default function ApplePark() {
     </SubPage>
   );
 }
+

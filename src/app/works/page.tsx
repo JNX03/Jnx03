@@ -1,4 +1,4 @@
-﻿import SubPage from "@/components/SubPage";
+import SubPage from "@/components/SubPage";
 import ProjectList from "@/components/ProjectList";
 import JsonLd from "@/components/JsonLd";
 import { PROJECTS } from "@/lib/data";
@@ -20,7 +20,7 @@ const items = PROJECTS.map((p) => ({
 export default function Works() {
   return (
     <SubPage current={PATH}>
-      <ProjectList projects={PROJECTS} />
+      <ProjectList />
       <section className="card card-prose" aria-labelledby="dekport-student-resources">
         <h2 id="dekport-student-resources" className="ft">Student resources from DekPort</h2>
         <p>
@@ -61,3 +61,4 @@ export default function Works() {
     </SubPage>
   );
 }
+
