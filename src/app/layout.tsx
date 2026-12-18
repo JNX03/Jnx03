@@ -1,16 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Noto_Sans_Thai } from "next/font/google";
+import { Noto_Sans_Thai } from "next/font/google";
 import JsonLd from "@/components/JsonLd";
 import EasterEgg from "@/components/EasterEgg";
 import { AWARDS, SITE, SOCIALS } from "@/lib/data";
 import "./globals.css";
 import "./portfolio.css";
-
-const geist = Geist({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-geist",
-});
 
 const thai = Noto_Sans_Thai({
   subsets: ["thai"],
@@ -92,8 +86,9 @@ const website = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${geist.variable} ${thai.variable}`}>
+    <html lang="en" suppressHydrationWarning className={thai.variable}>
       <head>
+        <link rel="preload" href="/fonts/allo.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <script dangerouslySetInnerHTML={{ __html: `
           let mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
           try { mode = localStorage.getItem('theme') || mode } catch {}

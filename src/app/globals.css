@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: Allo;
+  src: url("/fonts/allo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 /* Design tokens mirrored from the reference layout. */
 :root {
   --bg: #fafafa;
@@ -13,7 +20,7 @@
 }
 
 html {
-  font-family: var(--font-geist), var(--font-thai), system-ui, sans-serif;
+  font-family: Allo, var(--font-thai), system-ui, sans-serif;
   background: var(--bg);
   color: var(--fg);
   -webkit-font-smoothing: antialiased;
