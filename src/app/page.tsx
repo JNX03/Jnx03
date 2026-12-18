@@ -1,144 +1,69 @@
 import Image from "next/image";
 import Clock from "@/components/Clock";
-import Icon from "@/components/Icon";
-import Nav from "@/components/Nav";
-import Row from "@/components/Row";
 import Footer from "@/components/Footer";
-import Search from "@/components/Search";
-import { EXPERIENCE } from "@/lib/data";
+import { Tile } from "@/components/ProjectList";
+import { EXPERIENCE, PAGES, POSTS, SITE, SOCIALS } from "@/lib/data";
+import { showcase } from "@/lib/showcase";
 
 export default function Home() {
+  const post = POSTS[0];
   return (
-    <section className="page">
-      <div className="container rails" aria-hidden="true">
-        <span />
-        <span />
-      </div>
-
-      <div className="stack">
-        <section id="header">
-          <div className="container">
-            <div className="footer-bar">
-              <div className="fi">
-                <div className="dot" />
-                Open for collaborations
-              </div>
-              <div className="fi">
-                <Search />
-                <div className="fi tabular">
-                  <Icon name="clock" />
-                  <Clock />
-                </div>
-              </div>
-            </div>
-          </div>
+    <div className="home">
+      <aside className="profile">
+        <Image className="sticker" src="/assets/profile-cutout.webp" width={128} height={156} alt={SITE.nick} priority />
+        <h1>{SITE.fullName}</h1>
+        <p className="intro">
+          I <a href="/works">build software</a>, do <a href="/research">research</a> and
+          occasionally <a href="/blog">write</a> about it.
+        </p>
+        <h2 className="caption">Experience</h2>
+        {EXPERIENCE.map(e => {
+          const Tag = e.href ? "a" : "div";
+          return <Tag className="line job" key={e.title} href={e.href}>
+            <strong>{e.title}</strong><span>{e.meta}</span><small>{e.sub}</small>
+          </Tag>;
+        })}
+        <h2 className="caption">Elsewhere</h2>
+        {SOCIALS.map(s => <a className="line" href={s.href} key={s.name}>
+          <strong>{s.name}</strong><span>{s.handle}</span>
+        </a>)}
+      </aside>
+      <div className="feed">
+        <section id="building">
+          <h2 className="caption"><a href="/works">Building now</a></h2>
+          <Tile work={showcase[0]} />
+          <div className="pair"><Tile work={showcase[1]} /><Tile work={showcase[2]} /></div>
         </section>
-
-        <hr className="dash" />
-
-        <section id="introduction">
-          <div className="container">
-            <div className="card card-prose">
-              <p>
-                <span className="ft">I&rsquo;m a creative developer</span> that builds a little
-                of everything. My work spans AI, security research and accessibility, with
-                design somewhere in the middle.
-              </p>
-              <p>
-                Currently, I run a student platform at{" "}
-                <a className="tu" href="https://dekport.com" target="_blank" rel="noreferrer">
-                  Dekport
-                </a>{" "}
-                while finishing my final year at The Prince Royal&rsquo;s College.
-              </p>
-              <p>
-                Before that. Apple named me a{" "}
-                <a
-                  className="tu"
-                  href="https://github.com/JNX03/Neuralia"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Distinguished Winner
-                </a>{" "}
-                of the Swift Student Challenge
-              </p>
+        <section id="writing">
+          <h2 className="caption"><a href="/blog">Writing</a></h2>
+          <a className="latest" href={"/blog/"+post.slug}>
+            <div><span className="caption">Latest · {post.dateLabel}</span>
+              <h3>{post.title}</h3>
+              <p>Three days at WWDC26, from meeting Tim Cook to talking with Apple engineers.</p>
             </div>
-          </div>
+            <Image src="/assets/blog/apple-park/tim-cook.webp" width={250} height={156} alt="Meeting Tim Cook at Apple Park" />
+          </a>
         </section>
-
-        <hr className="dash" />
-
-        <section id="information">
-          <div className="container">
-            <div className="grid6">
-              <div className="col-portrait">
-                <div className="portrait">
-                  <Image
-                    src="/assets/profile.webp"
-                    alt="card"
-                    fill
-                    sizes="(min-width: 640px) 220px, 100vw"
-                    priority
-                  />
-                </div>
-              </div>
-
-              <div className="col-list">
-                <div className="card card-list">
-                  <div>
-                    {EXPERIENCE.map((e) => (
-                      <Row
-                        key={e.title}
-                        title={e.title}
-                        sub={e.sub}
-                        meta={e.meta}
-                        href={e.href}
-                      />
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+        <section id="earlier">
+          <h2 className="caption">More projects</h2>
+          {showcase.slice(3).map(w => <a className="line" key={w.slug} href={w.path} data-tone={w.color}>
+            <strong>{w.title}</strong><span>{w.summary}</span><em>{w.year}<i /></em>
+            {w.shot && <Image width={300} height={180} src={w.shot} alt="" />}
+          </a>)}
         </section>
-
-        <hr className="dash" />
-
-        <section id="story">
-          <div className="container">
-            <div className="stack-sm">
-              <div className="card card-flush">
-                <div className="story">
-                  <div className="story-text">
-                    <span className="ft">When offline,</span> I compete in FTC robotics and
-                    take photographs I never get around to sorting. As someone who reads far
-                    too many papers, I occasionally indulge in breaking things to see how they
-                    were built.
-                  </div>
-                  <div className="story-art">
-                    <Image src="/assets/pattern.svg" alt="pattern" width={240} height={160} />
-                  </div>
-                </div>
-              </div>
-
-              <div className="card card-nav">
-                <Nav current="/" />
-              </div>
-
-              <div className="card card-cta">
-                <a href="https://github.com/JNX03" target="_blank" rel="noreferrer">
-                  Go to <span className="ft">GitHub</span>
-                </a>
-              </div>
-            </div>
-          </div>
+        <section className="bio">
+          <h2 className="caption"><a href="/about">About me</a></h2>
+          <p>I’m a creative developer who builds a little of everything. My work spans AI, security research and accessibility, with design somewhere in the middle.</p>
+          <p>I run <a href="https://dekport.com">Dekport</a> while finishing my final year at The Prince Royal’s College. Apple named me a <a href="https://github.com/JNX03/Neuralia">Distinguished Winner</a> of the Swift Student Challenge.</p>
+          <p>When offline, I compete in FTC robotics and take photographs I never get around to sorting. As someone who reads far too many papers, I occasionally indulge in breaking things to see how they were built.</p>
         </section>
-
-        <hr className="dash" />
-
+        <section id="explore">
+          <h2 className="caption">Explore</h2>
+          {PAGES.map(p => <a className="line" key={p.href} href={p.href}><strong>{p.title}</strong><span>{p.sub}</span></a>)}
+          <div className="availability"><a href="/contact">Open for collaborations</a><span>Chiang Mai · <Clock /></span></div>
+        </section>
         <Footer />
       </div>
-    </section>
+    </div>
   );
 }
