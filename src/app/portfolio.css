@@ -1,0 +1,44 @@
+:root {
+  --bg: #fcfcfc;
+  --fg: #111;
+  --muted: #6e6e73;
+  --surface: #efefef;
+  --border: #0000001f;
+  --dash: var(--border);
+  --accent: #0000000f;
+  --blue: #007aff;
+  --green: #34c759;
+  --purple: #af52de;
+  --yellow: #ffcc00;
+  --red: #ff3b30;
+  --spring: cubic-bezier(.34,1.56,.64,1);
+}
+html[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #1e1e1e;
+  --fg: #fafafa;
+  --muted: #a3a3a3;
+  --card: #272727;
+  --surface: #2a2a2a;
+  --border: #ffffff1f;
+  --accent: #ffffff14;
+  --blue: #0a84ff;
+  --green: #30d158;
+  --purple: #bf5af2;
+  --yellow: #ffd60a;
+  --red: #ff453a;
+}
+body { font-size:15px; line-height:1.55; color:var(--muted); overflow-x:clip }
+:focus-visible { outline-color:var(--blue) }
+.theme { cursor:pointer }
+html[data-theme=dark] .theme span:first-child, html:not([data-theme=dark]) .theme span:last-child { display:none }
+.endbar, .endbar nav { display:flex; align-items:center; flex-wrap:wrap; gap:6px 14px }
+.endbar { margin-top:48px; padding:16px 0 48px; border-top:1px solid var(--border); font-size:13px }
+.endbar nav { margin-left:auto }
+.endbar :is(a,button):hover { color:var(--fg) }
+.endbar .search-trigger { padding:0 }
+.endbar kbd { display:none }
+@media(prefers-reduced-motion:no-preference) {
+  @view-transition { navigation:auto }
+  ::view-transition-group(*) { animation-duration:.3s }
+}

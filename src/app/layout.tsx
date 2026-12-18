@@ -4,6 +4,7 @@ import JsonLd from "@/components/JsonLd";
 import EasterEgg from "@/components/EasterEgg";
 import { AWARDS, SITE, SOCIALS } from "@/lib/data";
 import "./globals.css";
+import "./portfolio.css";
 
 const geist = Geist({
   subsets: ["latin"],
@@ -51,7 +52,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fafafa",
+  themeColor: "#fcfcfc",
 };
 
 const person = {
@@ -91,9 +92,16 @@ const website = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geist.variable} ${thai.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${geist.variable} ${thai.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `
+          let mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          try { mode = localStorage.getItem('theme') || mode } catch {}
+          document.documentElement.dataset.theme = mode;
+        ` }} />
+      </head>
       <body>
-        <div className="bg" aria-hidden="true" />
+
         <main>{children}</main>
         <EasterEgg />
         <JsonLd data={[person, website]} />
@@ -101,3 +109,4 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </html>
   );
 }
+

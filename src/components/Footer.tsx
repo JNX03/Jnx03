@@ -1,42 +1,19 @@
-import Icon, { type IconName } from "./Icon";
 import { SITE, SOCIALS } from "@/lib/data";
-
-const ICONS: Record<string, IconName> = {
-  Email: "mail",
-  GitHub: "github",
-  LinkedIn: "linkedin",
-  Instagram: "instagram",
-  YouTube: "youtube",
-  Kaggle: "kaggle",
-  "Hugging Face": "huggingface",
-};
+import Theme from "./Theme";
+import Search from "./Search";
 
 export default function Footer({ bare = false }: { bare?: boolean }) {
   return (
-    <section id="footer">
-      <div className={bare ? undefined : "container"}>
-        <div className="footer-bar">
-          <div className="fi">
-            &copy; {new Date().getFullYear()} {SITE.fullName}
-          </div>
-          <nav className="socials" aria-label="Social links">
-            {SOCIALS.map((s) => {
-              const external = s.href.startsWith("http");
-              return (
-                <a
-                  key={s.name}
-                  href={s.href}
-                  aria-label={s.name}
-                  title={s.name}
-                  {...(external && { target: "_blank", rel: "me noreferrer" })}
-                >
-                  <Icon name={ICONS[s.name]} />
-                </a>
-              );
-            })}
-          </nav>
-        </div>
-      </div>
-    </section>
+    <footer className="endbar">
+      <span>© {new Date().getFullYear()} {SITE.fullName}</span>
+      <nav aria-label="Links">
+        {SOCIALS.filter(s => bare || s.name === "LinkedIn").map(s =>
+          <a key={s.name} href={s.href} rel="me noreferrer">{s.name.toLowerCase()}</a>
+        )}
+        <a href="/atom.xml">rss</a>
+        <Theme />
+        <Search />
+      </nav>
+    </footer>
   );
 }
