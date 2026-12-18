@@ -8,7 +8,7 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
-  return [
+  const pages = [
     { url: SITE.url, lastModified: now, changeFrequency: "monthly" as const, priority: 1 },
     ...PAGES.map((p) => ({
       url: `${SITE.url}${p.href}`,
@@ -24,4 +24,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     })),
   ];
+  return pages.flatMap(page => [page, {...page, url:page.url.replace(SITE.url,SITE.url+"/th")}]);
 }

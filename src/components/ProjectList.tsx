@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { thaiWorks } from "@/lib/thai";
 import { showcase, type Work } from "@/lib/showcase";
 
 export function WorkTitle({ work, detail = false }: { work: Work; detail?: boolean }) {
@@ -19,19 +20,20 @@ export function Tile({ work }: { work: Work }) {
       style={{viewTransitionName: work.slug}}>
       <WorkTitle work={work} />
       {work.shot && <Image src={work.shot} alt={work.alt ?? ""} width={1200} height={600}
-        priority={work === showcase[0]} />}
+        priority={work.slug === "dekport"} />}
     </a>
   );
 }
 
-export default function ProjectList() {
+export default function ProjectList({thai=false}: {thai?:boolean}) {
+  const works = thai ? thaiWorks : showcase;
   return <>
     <div className="gallery">
-      {showcase.slice(0,4).map(work => <Tile key={work.slug} work={work} />)}
+      {works.slice(0,4).map(work => <Tile key={work.slug} work={work} />)}
     </div>
-    <h2 className="caption">More projects</h2>
+    <h2 className="caption">{thai ? "ผลงานอื่น ๆ" : "More projects"}</h2>
     <div className="gallery smaller">
-      {showcase.slice(4).map(work => <Tile key={work.slug} work={work} />)}
+      {works.slice(4).map(work => <Tile key={work.slug} work={work} />)}
     </div>
   </>;
 }

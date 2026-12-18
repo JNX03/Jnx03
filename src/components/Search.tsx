@@ -4,11 +4,13 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Icon from "./Icon";
-import { PAGES, PROJECTS } from "@/lib/data";
+import { thaiPages, thaiWorks } from "@/lib/thai";
+import { showcase } from "@/lib/showcase";
+import { PAGES } from "@/lib/data";
 
 type Result = { type: "page" | "project"; title: string; href: string };
 
-export default function Search() {
+export default function Search({thai=false}: {thai?:boolean}) {
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -16,14 +18,14 @@ export default function Search() {
 
   const index = useMemo<Result[]>(
     () => [
-      ...PAGES.map((p) => ({ type: "page" as const, title: p.title, href: p.href })),
-      ...PROJECTS.filter((p) => p.href).map((p) => ({
+      ...(thai ? thaiPages : PAGES).map((p) => ({ type: "page" as const, title: p.title, href: p.href })),
+      ...(thai ? thaiWorks : showcase).map((p) => ({
         type: "project" as const,
         title: p.title,
-        href: p.href as string,
+        href: p.path,
       })),
     ],
-    []
+    [thai]
   );
 
   const results = useMemo(() => {
@@ -34,8 +36,8 @@ export default function Search() {
 
   // Prefetch internal pages up front so a result click is instant, not just fast-ish.
   useEffect(() => {
-    for (const p of PAGES) router.prefetch(p.href);
-  }, [router]);
+    for (const p of thai ? thaiPages : PAGES) router.prefetch(p.href);
+  }, [router,thai]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -98,7 +100,7 @@ export default function Search() {
         title="Press Cmd+K to search"
       >
         <Icon name="search" size="0.95rem" />
-        <span>Search</span>
+        <span>{thai ? "ค้นหา" : "Search"}</span>
         <kbd>⌘K</kbd>
       </button>
 
@@ -115,7 +117,7 @@ export default function Search() {
               <Icon name="search" size="1rem" />
               <input
                 type="text"
-                placeholder="Search pages and projects..."
+                placeholder={thai ? "ค้นหาหน้าและผลงาน" : "Search pages and projects..."}
                 value={query}
                 onChange={(e) => { setActive(0); setQuery(e.target.value); }}
                 onKeyDown={handleInputKeyDown}
@@ -145,7 +147,7 @@ export default function Search() {
                           name={result.type === "page" ? "file" : "box"}
                           size="0.9rem"
                         />
-                        <span className="result-type">{result.type}</span>
+                        <span className="result-type">{thai ? (result.type==="page" ? "หน้า" : "ผลงาน") : result.type}</span>
                         <span className="result-title">{result.title}</span>
                         <Icon name="arrowRight" size="0.9rem" className="result-arrow" />
                       </>
@@ -178,7 +180,7 @@ export default function Search() {
                 ) : (
                   <div className="search-empty">
                     <Icon name="search" size="1.25rem" />
-                    No results found
+                    {thai ? "ไม่พบผลลัพธ์" : "No results found"}
                   </div>
                 )}
               </div>

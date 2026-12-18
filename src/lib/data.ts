@@ -29,7 +29,7 @@ export const SOCIALS: Social[] = [
 
 /** Home-page index. Also drives the sitemap. */
 export const PAGES: { title: string; sub: string; href: string }[] = [
-  { title: "Selected Works", sub: "Seven projects, and what each one taught me", href: "/works" },
+  { title: "Selected Works", sub: "Apps, research tools and projects in progress", href: "/works" },
   { title: "Recognition", sub: "Eighteen awards across AI, robotics and software", href: "/awards" },
   { title: "Research", sub: "Seven published CVEs and a Zenodo paper", href: "/research" },
   { title: "Blog", sub: "Longer write-ups, starting with three days at Apple Park", href: "/blog" },
