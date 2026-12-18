@@ -166,3 +166,11 @@ a.line:hover { background:var(--accent) }
 .player div { display:flex; justify-content:space-between; padding:16px 20px }
 .player button { cursor:pointer; font-weight:700 }
 
+
+.sticker { width:128px; display:block; cursor:grab; touch-action:none; position:relative; z-index:4; transition:scale .45s var(--spring),rotate .45s var(--spring) }
+.sticker img { pointer-events:none; user-select:none; width:170px; max-width:none; margin:-16px 0 0 -26px; filter:drop-shadow(3px 0 white) drop-shadow(-3px 0 white) drop-shadow(0 3px white) drop-shadow(0 -3px white) }
+.sticker:active { cursor:grabbing; scale:1.08; filter:drop-shadow(0 12px 14px #0005) }
+@media(prefers-reduced-motion:reduce) {
+  .home *, .inner *, .vinyl span, .turntable:hover i { animation:none; transition:none }
+}
+

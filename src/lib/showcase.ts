@@ -14,7 +14,13 @@ const presentation = [
 export const showcase = presentation.map(([title, color, badge, summary]) => {
   const project = PROJECTS.find(p => p.title === title)!;
   const slug = title.toLowerCase();
-  return { ...project, slug, color, badge, summary, path: "/works/" + slug };
+  const artwork = slug === "neuralia"
+    ? { shot: "/assets/works/neuralia-chapter.jpg", alt: "Neuralia chapter one" }
+    : slug === "syntaxia"
+      ? { shot: "/assets/works/syntaxia-app.png", alt: "Inside the Syntaxia programming playground" }
+      : {};
+  return { ...project, ...artwork, slug, color, badge, summary, path: "/works/" + slug };
 });
 
 export type Work = typeof showcase[number];
+

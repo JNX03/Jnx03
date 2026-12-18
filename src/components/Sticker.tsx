@@ -1,0 +1,59 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef } from "react";
+
+export default function Sticker() {
+  const ref = useRef<HTMLButtonElement>(null);
+  const drag = useRef({x:0, y:0, startX:0, startY:0});
+
+  useEffect(() => {
+    const sticker = ref.current!;
+    const profile = sticker.closest("aside")!;
+    const resize = () => {
+      profile.style.setProperty("--offset", Math.min(48, window.innerHeight - profile.offsetHeight - 32) + "px");
+    };
+    const observer = new ResizeObserver(resize);
+    observer.observe(profile);
+    window.addEventListener("resize", resize);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", resize);
+    };
+  }, []);
+
+  function reset() {
+    drag.current.x = drag.current.y = 0;
+    ref.current!.style.translate = "";
+    ref.current!.style.rotate = "";
+  }
+
+  return <button ref={ref} className="sticker" aria-label="Drag Jean’s sticker. Click to reset."
+    onPointerDown={event => {
+      if (event.button !== 0 || !event.isPrimary) return;
+      event.currentTarget.setPointerCapture(event.pointerId);
+      const d = drag.current;
+      d.startX = event.clientX - d.x;
+      d.startY = event.clientY - d.y;
+    }}
+    onPointerMove={event => {
+      const button = event.currentTarget;
+      if (!button.hasPointerCapture(event.pointerId)) return;
+      const d = drag.current;
+      d.x = event.clientX - d.startX;
+      d.y = event.clientY - d.startY;
+      button.style.translate = d.x + "px " + d.y + "px";
+      button.style.rotate = Math.max(-25,Math.min(25,event.movementX - 6)) + "deg";
+    }}
+    onPointerUp={event => {
+      const box = event.currentTarget.getBoundingClientRect();
+      if (box.right < 40 || box.left > innerWidth - 40 || box.bottom < 40 || box.top > innerHeight - 40) reset();
+    }}
+    onPointerCancel={reset}
+    onClick={event => {
+      const d = drag.current;
+      if (!event.detail || Math.hypot(event.clientX-d.startX,event.clientY-d.startY) < 4) reset();
+    }}>
+    <Image src="/assets/profile-cutout.webp" width={160} height={160} alt="" draggable={false} priority />
+  </button>;
+}

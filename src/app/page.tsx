@@ -1,3 +1,4 @@
+import Sticker from "@/components/Sticker";
 import Record from "@/components/Record";
 import Image from "next/image";
 import Clock from "@/components/Clock";
@@ -11,7 +12,7 @@ export default function Home() {
   return (
     <div className="home">
       <aside className="profile">
-        <Image className="sticker" src="/assets/profile-cutout.webp" width={128} height={156} alt={SITE.nick} priority />
+        <Sticker />
         <h1>{SITE.fullName}</h1>
         <p className="intro">
           I <a href="/works">build software</a>, do <a href="/research">research</a> and
@@ -69,4 +70,5 @@ export default function Home() {
     </div>
   );
 }
+
 
