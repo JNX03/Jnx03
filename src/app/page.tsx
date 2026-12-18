@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Latest from "@/components/Latest";
 import Sticker from "@/components/Sticker";
 import Record from "@/components/Record";
@@ -16,7 +17,7 @@ export default function Home() {
         <Sticker />
         <h1>{SITE.fullName}</h1>
         <p className="intro">
-          I <a href="/works">build software</a>, do <a href="/research">research</a> and
+          I <Link href="/works">build software</Link>, do <a href="/research">research</a> and
           occasionally <a href="/blog">write</a> about it.
         </p>
         <Record />
@@ -34,7 +35,7 @@ export default function Home() {
       </aside>
       <div className="feed">
         <section id="building">
-          <h2 className="caption"><a href="/works">Building now</a></h2>
+          <h2 className="caption"><Link href="/works">Building now</Link></h2>
           <Tile work={showcase[0]} />
           <div className="pair"><Tile work={showcase[1]} /><Tile work={showcase[2]} /></div>
         </section>
@@ -65,6 +66,7 @@ export default function Home() {
     </div>
   );
 }
+
 
 
 

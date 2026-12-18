@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Contents from "./Contents";
@@ -11,15 +12,15 @@ export default function SubPage({ current, children, detail = false }: {
   const wide = !detail && current === "/works";
   return <div className="inner">
     <header className="mast">
-      <a href="/" className="brand">
+      <Link href="/" className="brand">
         <Image src="/assets/profile-cutout.webp" width={40} height={46} alt="" />
         {SITE.fullName}
-      </a>
+      </Link>
       <nav aria-label="Primary">
         {["works","blog","contact"].map((path,i) =>
           <a key={path} href={"/"+path} aria-current={current === "/"+path ? "page" : undefined}>
             {["work","writing","contact"][i]}
-          </a>)}
+          </Link>)}
       </nav>
     </header>
     <div className={wide ? "wide" : "reading"}>
@@ -36,4 +37,5 @@ export default function SubPage({ current, children, detail = false }: {
     </div>
   </div>;
 }
+
 

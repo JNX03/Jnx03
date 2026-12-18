@@ -32,9 +32,7 @@ export default function Search() {
     return index.filter((item) => item.title.toLowerCase().includes(q)).slice(0, 8);
   }, [query, index]);
 
-  useEffect(() => {
-    setActive(0);
-  }, [results]);
+
 
   // Prefetch internal pages up front so a result click is instant, not just fast-ish.
   useEffect(() => {
@@ -45,6 +43,8 @@ export default function Search() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === "k") {
         e.preventDefault();
+        setQuery("");
+        setActive(0);
         setIsOpen((v) => !v);
       }
       if (e.key === "Escape") setIsOpen(false);
@@ -68,9 +68,7 @@ export default function Search() {
     };
   }, [isOpen]);
 
-  useEffect(() => {
-    if (!isOpen) setQuery("");
-  }, [isOpen]);
+
 
   function go(result: Result) {
     setIsOpen(false);
@@ -99,7 +97,7 @@ export default function Search() {
     <>
       <button
         className="search-trigger"
-        onClick={() => setIsOpen(true)}
+        onClick={() => { setQuery(""); setActive(0); setIsOpen(true); }}
         aria-label="Open search"
         title="Press Cmd+K to search"
       >
@@ -123,7 +121,7 @@ export default function Search() {
                 type="text"
                 placeholder="Search pages and projects..."
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => { setActive(0); setQuery(e.target.value); }}
                 onKeyDown={handleInputKeyDown}
                 autoFocus
                 className="search-input"
@@ -195,3 +193,4 @@ export default function Search() {
     </>
   );
 }
+

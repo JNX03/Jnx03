@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 
 export default function Sticker() {
   const ref = useRef<HTMLButtonElement>(null);
-  const drag = useRef({x:0, y:0, startX:0, startY:0});
+  const drag = useRef({x:0, y:0, startX:0, startY:0, moved:false});
 
   useEffect(() => {
     const sticker = ref.current!;
@@ -33,6 +33,7 @@ export default function Sticker() {
       if (event.button !== 0 || !event.isPrimary) return;
       event.currentTarget.setPointerCapture(event.pointerId);
       const d = drag.current;
+      d.moved = false;
       d.startX = event.clientX - d.x;
       d.startY = event.clientY - d.y;
     }}
@@ -40,6 +41,7 @@ export default function Sticker() {
       const button = event.currentTarget;
       if (!button.hasPointerCapture(event.pointerId)) return;
       const d = drag.current;
+      if (Math.hypot(event.clientX-d.startX-d.x,event.clientY-d.startY-d.y) > 2) d.moved = true;
       d.x = event.clientX - d.startX;
       d.y = event.clientY - d.startY;
       button.style.translate = d.x + "px " + d.y + "px";
@@ -52,8 +54,9 @@ export default function Sticker() {
     onPointerCancel={reset}
     onClick={event => {
       const d = drag.current;
-      if (!event.detail || Math.hypot(event.clientX-d.startX,event.clientY-d.startY) < 4) reset();
+      if (!event.detail || !d.moved) reset();
     }}>
     <Image src="/assets/profile-cutout.webp" width={160} height={160} alt="" draggable={false} priority />
   </button>;
 }
+

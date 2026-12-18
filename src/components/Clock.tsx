@@ -19,7 +19,7 @@ export default function Clock() {
   const [time, setTime] = useState("");
 
   useEffect(() => {
-    setTime(now());
+    const first = requestAnimationFrame(() => setTime(now()));
 
     // Align ticks to the real second boundary instead of polling several
     // times a second — Intl formatting isn't free, and only the seconds
@@ -27,13 +27,14 @@ export default function Clock() {
     let interval: ReturnType<typeof setInterval>;
     const timeout = setTimeout(
       () => {
-        setTime(now());
+        const first = requestAnimationFrame(() => setTime(now()));
         interval = setInterval(() => setTime(now()), 1000);
       },
       1000 - (Date.now() % 1000)
     );
 
     return () => {
+      cancelAnimationFrame(first);
       clearTimeout(timeout);
       clearInterval(interval);
     };
@@ -41,3 +42,4 @@ export default function Clock() {
 
   return <span suppressHydrationWarning>{time}</span>;
 }
+

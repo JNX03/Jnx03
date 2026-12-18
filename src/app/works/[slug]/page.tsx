@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import SubPage from "@/components/SubPage";
@@ -32,7 +33,8 @@ export default async function Detail(props: Props) {
       <p>{work.tags.join(" · ")}</p>
       <h2 id="links">Links</h2>
       {work.href && <p><a href={work.href}>{work.href.includes("github.com") ? "Source code" : "Visit " + work.title} ↗</a></p>}
-      <a href="/works">All work →</a>
+      <Link href="/works">All work →</Link>
     </article>
   </SubPage>;
 }
+
