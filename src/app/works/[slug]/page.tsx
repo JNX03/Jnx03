@@ -37,4 +37,3 @@ export default async function Detail(props: Props) {
     </article>
   </SubPage>;
 }
-

@@ -32,8 +32,6 @@ export default function Search() {
     return index.filter((item) => item.title.toLowerCase().includes(q)).slice(0, 8);
   }, [query, index]);
 
-
-
   // Prefetch internal pages up front so a result click is instant, not just fast-ish.
   useEffect(() => {
     for (const p of PAGES) router.prefetch(p.href);
@@ -67,8 +65,6 @@ export default function Search() {
       document.body.style.paddingRight = prevPadding;
     };
   }, [isOpen]);
-
-
 
   function go(result: Result) {
     setIsOpen(false);
@@ -193,4 +189,3 @@ export default function Search() {
     </>
   );
 }
-

@@ -42,5 +42,3 @@ export default function Clock() {
 
   return <span suppressHydrationWarning>{time}</span>;
 }
-
-

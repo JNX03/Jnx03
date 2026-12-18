@@ -59,4 +59,3 @@ export default function Sticker() {
     <Image src="/assets/profile-cutout.webp" width={160} height={160} alt="" draggable={false} priority />
   </button>;
 }
-

@@ -23,4 +23,3 @@ export const showcase = presentation.map(([title, color, badge, summary]) => {
 });
 
 export type Work = typeof showcase[number];
-

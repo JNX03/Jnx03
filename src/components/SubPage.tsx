@@ -37,6 +37,3 @@ export default function SubPage({ current, children, detail = false }: {
     </div>
   </div>;
 }
-
-
-

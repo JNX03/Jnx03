@@ -25,62 +25,6 @@ a {
   text-decoration: none;
 }
 
-/* ---------- animated background ---------- */
-
-/* A faint dot field that drifts one cell per cycle, so the loop is seamless.
-   Built from an SVG pattern rather than a gradient to keep the palette flat.
-   Animates `transform` (compositor-only) instead of `background-position`
-   (paint-triggering) so the full-viewport loop never repaints the page —
-   the oversized -26px inset keeps the tile edge off-screen through the pan. */
-.bg {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.bg::before {
-  content: "";
-  position: absolute;
-  inset: -26px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Ccircle cx='1.5' cy='1.5' r='1.1' fill='%23e4e4e4'/%3E%3C/svg%3E");
-  background-size: 26px 26px;
-  animation: drift 120s linear infinite;
-  will-change: transform;
-}
-
-@keyframes drift {
-  from {
-    transform: translate(0, 0);
-  }
-  to {
-    transform: translate(26px, 26px);
-  }
-}
-
-/* The status indicator breathes, so "open for collaborations" reads as live. */
-.dot {
-  animation: breathe 4s ease-in-out infinite;
-}
-
-@keyframes breathe {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.35;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bg::before,
-  .dot {
-    animation: none;
-  }
-}
-
 :focus-visible {
   outline: 2px solid var(--fg);
   outline-offset: 2px;
@@ -96,23 +40,6 @@ a {
   padding-inline: 1rem;
 }
 
-.fi {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.page {
-  position: relative;
-  padding-block: 1.5rem;
-}
-
-@media (min-width: 768px) {
-  .page {
-    padding-block: 2.5rem;
-  }
-}
-
 .page-sub {
   padding-block: 1.5rem;
 }
@@ -121,12 +48,6 @@ a {
   .page-sub {
     padding-block: 4rem;
   }
-}
-
-.stack {
-  display: flex;
-  flex-direction: column;
-  gap: 0.625rem;
 }
 
 .stack-sm {
@@ -139,35 +60,6 @@ a {
   display: flex;
   flex-direction: column;
   gap: 2rem;
-}
-
-/* ---------- dashed rules ---------- */
-
-.dash {
-  border: 0;
-  border-top: 1px dashed var(--dash);
-  margin: 0;
-}
-
-.rails {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.rails span {
-  position: absolute;
-  top: 0;
-  height: 100%;
-  border-left: 1px dashed var(--dash);
-}
-
-.rails span:first-child {
-  left: 0;
-}
-
-.rails span:last-child {
-  right: 0;
 }
 
 /* ---------- card ---------- */
@@ -262,81 +154,6 @@ a {
   text-align: right;
 }
 
-/* ---------- information grid ---------- */
-
-.grid6 {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 0.75rem;
-}
-
-.col-portrait,
-.col-list {
-  grid-column: span 6;
-}
-
-@media (min-width: 640px) {
-  .col-portrait {
-    grid-column: span 2;
-  }
-
-  .col-list {
-    grid-column: span 4;
-  }
-}
-
-.portrait {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  min-height: 12rem;
-  border-radius: 0.375rem;
-  border: 1px solid var(--border);
-  overflow: hidden;
-}
-
-.portrait img {
-  object-fit: cover;
-}
-
-/* ---------- story ---------- */
-
-.story {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 1rem;
-}
-
-@media (min-width: 640px) {
-  .story {
-    flex-direction: row;
-  }
-}
-
-.story-text {
-  flex: 3;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-}
-
-.story-art {
-  flex: 1;
-  position: relative;
-  align-self: stretch;
-  min-height: 5rem;
-  overflow: hidden;
-}
-
-.story-art img {
-  position: absolute;
-  top: 50%;
-  width: 100%;
-  transform: translateY(-50%) scale(1.2);
-  object-fit: cover;
-}
-
 /* ---------- list page ---------- */
 
 .back {
@@ -350,58 +167,6 @@ a {
 
 .back:hover {
   color: var(--fg);
-}
-
-/* ---------- nav ---------- */
-
-.card-nav {
-  padding: 0.5rem 0.75rem;
-}
-
-.nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.125rem;
-  font-size: 0.875rem;
-}
-
-.nav a {
-  position: relative;
-  color: var(--muted);
-  padding: 0.25rem 0.5rem;
-  border-radius: 0.375rem;
-  transition:
-    color 0.15s,
-    background-color 0.15s;
-}
-
-.nav a:hover {
-  color: var(--fg);
-  background: var(--accent);
-}
-
-.nav a[aria-current="page"] {
-  color: var(--fg);
-  font-weight: 500;
-}
-
-.nav a::after {
-  content: "";
-  position: absolute;
-  left: 0.5rem;
-  right: 0.5rem;
-  bottom: 0.125rem;
-  height: 1.5px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.2s ease;
-}
-
-.nav a:hover::after,
-.nav a[aria-current="page"]::after {
-  transform: scaleX(1);
 }
 
 .list {
@@ -448,54 +213,6 @@ a {
 
 .tabular {
   font-variant-numeric: tabular-nums;
-}
-
-/* ---------- footer ---------- */
-
-.footer-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  font-size: 0.875rem;
-  color: var(--muted);
-}
-
-.socials {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-}
-
-.socials a {
-  padding: 0.125rem;
-  transition: color 0.15s;
-}
-
-.socials a:hover {
-  color: var(--fg);
-}
-
-.socials a svg {
-  display: block;
-  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.socials a:hover svg {
-  transform: scale(1.15) rotate(-6deg);
-}
-
-.socials a:active svg {
-  transform: scale(0.88);
-  transition-duration: 0.08s;
-}
-
-.dot {
-  width: 0.75rem;
-  height: 0.75rem;
-  border: 2px solid var(--muted);
-  border-radius: 9999px;
-  flex: none;
 }
 
 /* ---------- search ---------- */
@@ -727,99 +444,6 @@ a {
   .search-result {
     animation: none;
   }
-}
-
-/* ---------- project list ---------- */
-
-.project-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.625rem;
-}
-
-.project-row {
-  display: flex;
-  align-items: stretch;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
-  overflow: hidden;
-  transition: border-color 0.15s;
-}
-
-.project-row:hover {
-  border-color: var(--muted);
-}
-
-.project-row-body {
-  flex: 1;
-  min-width: 0;
-  padding: 0.75rem 1rem;
-}
-
-.project-row-body h2 {
-  color: var(--fg);
-  font-weight: 500;
-  font-size: 0.875rem;
-  margin: 0;
-}
-
-.project-row-body p {
-  color: var(--muted);
-  font-size: 0.8125rem;
-  line-height: 1.25rem;
-  margin: 0.25rem 0 0;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
-}
-
-.project-row-body .row-meta {
-  font-size: 0.8125rem;
-  white-space: nowrap;
-}
-
-/* A small, fixed-width photo column beside the text — never a percentage of
-   the row, so it can't balloon on wide screens or crowd text on narrow ones.
-   The mask dissolves its left edge into the card's own background so there's
-   no hard seam between photo and text. */
-.project-row-media {
-  position: relative;
-  flex: none;
-  width: 5.5rem;
-}
-
-.project-row-img {
-  object-fit: cover;
-  -webkit-mask-image: linear-gradient(to right, transparent, black 0.625rem);
-  mask-image: linear-gradient(to right, transparent, black 0.625rem);
-}
-
-@media (max-width: 480px) {
-  .project-row-media {
-    width: 3.75rem;
-  }
-
-  .project-row-img {
-    -webkit-mask-image: linear-gradient(to right, transparent, black 0.4rem);
-    mask-image: linear-gradient(to right, transparent, black 0.4rem);
-  }
-}
-
-.project-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-  margin-top: 0.5rem;
-}
-
-.tag {
-  font-size: 0.6875rem;
-  color: var(--muted);
-  border: 1px solid var(--border);
-  border-radius: 9999px;
-  padding: 0.0625rem 0.375rem;
 }
 
 /* ---------- blog post ---------- */
