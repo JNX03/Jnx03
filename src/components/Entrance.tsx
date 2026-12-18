@@ -35,7 +35,7 @@ function start(mode: string, signal: AbortSignal) {
   }
 
   function fade(delay: number) {
-    home.querySelectorAll(".profile h1,.intro,.caption:not(.record-button *),.line,.bio p,.availability,.endbar")
+    home.querySelectorAll(".profile h1,.intro,.caption:not(.record-button *),.line,.peek-toggle,.bio p,.availability,.endbar")
       .forEach(el => play(el, [{opacity:0},{opacity:1}], 500, delay, "ease"));
   }
 

@@ -92,7 +92,7 @@ export type Project = {
 export const PROJECTS: Project[] = [
   {
     title: "Neuralia",
-    desc: "Swift Student Challenge 2026 Distinguished Winner. A neural-network-themed app playground exploring how a model actually thinks.",
+    desc: "Swift Student Challenge 2026 Distinguished Winner. A SwiftUI adventure set in Chiang Mai. Students explore prompting and image classification, then train their own model.",
     tags: ["Swift", "AI", "WWDC26"],
     year: "2026",
     href: "https://github.com/JNX03/Neuralia",
@@ -101,7 +101,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: "Syntaxia",
-    desc: "Swift Student Challenge 2025 Winner. An educational playground built with SwiftUI that teaches programming fundamentals.",
+    desc: "Swift Student Challenge 2025 Winner. A story-driven SwiftUI playground. Learn Python, Swift and AI to help Syntaxia rescue her classmate Yuki.",
     tags: ["Swift", "Education", "WWDC25"],
     year: "2025",
     href: "https://github.com/JNX03/Syntaxia",
@@ -136,7 +136,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: "ThaiFlickKeyboard",
-    desc: "A flick-style input method for the Thai language, borrowing the ergonomics of Japanese flick input.",
+    desc: "PadPim is a one-handed Thai keyboard for Android. Tap the center or flick in four directions to select a character. The layout draws on a corpus of over 354 million Thai characters.",
     tags: ["IME", "Thai", "Mobile"],
     year: "Active",
     href: "https://github.com/JNX03/ThaiFlickKeyboard",
@@ -145,12 +145,12 @@ export const PROJECTS: Project[] = [
   },
   {
     title: "Flowtake",
-    desc: "A flow-based productivity and capture tool. An ongoing side project.",
+    desc: "A local-first screen recorder with automatic zoom and pan, cursor effects and timeline editing. Export to MP4 or WebM without uploading footage.",
     tags: ["Productivity", "Tooling"],
     year: "Active",
     href: "https://github.com/JNX03/Flowtake",
-    shot: "/assets/works/flowtake.webp",
-    alt: "GitHub repository card for JNX03/Flowtake, an open-source local-first screen recorder and timeline editor",
+    shot: "/assets/works/flowtake-timeline.webp",
+    alt: "Flowtake timeline editor",
   },
   {
     title: "ImaginativeLab",

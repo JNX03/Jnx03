@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Experience from "@/components/Experience";
 import Entrance from "@/components/Entrance";
 import Latest from "@/components/Latest";
 import Sticker from "@/components/Sticker";
@@ -7,7 +8,7 @@ import Image from "next/image";
 import Clock from "@/components/Clock";
 import Footer from "@/components/Footer";
 import { Tile } from "@/components/ProjectList";
-import { EXPERIENCE, PAGES, SITE, SOCIALS } from "@/lib/data";
+import { PAGES, SITE, SOCIALS } from "@/lib/data";
 import { showcase } from "@/lib/showcase";
 
 export default function Home() {
@@ -24,12 +25,7 @@ export default function Home() {
         </p>
         <Record />
         <h2 className="caption">Experience</h2>
-        {EXPERIENCE.map(e => {
-          const Tag = e.href ? "a" : "div";
-          return <Tag className="line job" key={e.title} href={e.href}>
-            <strong>{e.title}</strong><span>{e.meta}</span><small>{e.sub}</small>
-          </Tag>;
-        })}
+        <Experience thai={false} />
         <h2 className="caption">Elsewhere</h2>
         {SOCIALS.map(s => <a className="line" href={s.href} key={s.name}>
           <strong>{s.name}</strong><span>{s.handle}</span>
