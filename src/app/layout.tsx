@@ -96,18 +96,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           root.dataset.theme = mode;
           if (location.pathname === '/' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
             const requested = new URLSearchParams(location.search).get('entrance');
-            let entrance = 'quick';
-            try {
-              if (!sessionStorage.getItem('visited')) entrance = 'full';
-              sessionStorage.setItem('visited', '1');
-            } catch {}
-            root.dataset.entrance = requested || entrance;
-            const finish = () => {
-              delete root.dataset.entrance;
-              for (const event of ['pointerdown','keydown','wheel']) removeEventListener(event, finish);
-            };
-            for (const event of ['pointerdown','keydown','wheel']) addEventListener(event, finish);
-            setTimeout(finish, 2400);
+            const navigation = performance.getEntriesByType('navigation')[0];
+            const returning = navigation?.type === 'back_forward' || document.referrer.startsWith(location.origin + '/');
+            if (requested !== 'off' && (requested || (!returning && innerWidth > 860 && innerHeight > 560))) {
+              let entrance = 'cannonball';
+              try {
+                if (sessionStorage.getItem('visited')) entrance = 'quick';
+                if (!requested) sessionStorage.setItem('visited', '1');
+              } catch {}
+              root.dataset.entrance = requested || entrance;
+              setTimeout(() => delete root.dataset.entrance, 2500);
+            }
           }
         ` }} />
       </head>

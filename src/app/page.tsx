@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Entrance from "@/components/Entrance";
 import Latest from "@/components/Latest";
 import Sticker from "@/components/Sticker";
 import Record from "@/components/Record";
@@ -13,6 +14,7 @@ export default function Home() {
 
   return (
     <div className="home">
+      <Entrance />
       <aside className="profile">
         <Sticker />
         <h1>{SITE.fullName}</h1>

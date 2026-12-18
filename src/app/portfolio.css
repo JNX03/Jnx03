@@ -184,21 +184,10 @@ a.line:hover { background:var(--accent) }
 @media(max-width:1250px) { .contents { display:none } }
 
 @media(prefers-reduced-motion:no-preference) {
-  [data-entrance=full] .home:before {
-    content:"hi."; position:fixed; inset:0; z-index:10; display:grid; place-items:center;
-    pointer-events:none; background:var(--bg); color:var(--fg); font-weight:850; font-size:clamp(96px,19vw,260px);
-    letter-spacing:-.08em; animation:greet .95s both;
-  }
-  [data-entrance=full] .home { --delay:.72s }
-  [data-entrance]:not([data-entrance=off]) .home :is(.sticker,.work-tile,.intro a,.turntable,.latest) {
-    animation:arrive .52s var(--spring) calc(var(--delay,0s) + var(--step,0s)) backwards;
-  }
-  .intro a,.pair .work-tile:first-child { --step:.1s }
-  .intro a:nth-child(2),.pair .work-tile:last-child { --step:.18s }
-  .intro a:last-child,.turntable,.latest { --step:.26s }
-  @keyframes greet { 0% { color:transparent } 28%,65% { opacity:1; scale:1 } 100% { opacity:0; scale:1.25; visibility:hidden } }
-  @keyframes arrive { from { scale:.5; opacity:0; translate:0 24px; rotate:-5deg } }
+  html[data-entrance] .home { visibility:hidden }
 }
+.impact { position:fixed; width:260px; height:260px; pointer-events:none; z-index:90; scale:0 }
+.impact svg { fill:#ffd60a; stroke:#ff9500; stroke-width:8; stroke-linejoin:round }
 .record-button { display:flex; flex-direction:column; align-items:flex-start }
 .record-button .caption { margin:0 }
 
