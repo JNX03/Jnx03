@@ -204,3 +204,12 @@ a.line:hover { background:var(--accent) }
   .work-meta { font-size:11px }
   .job strong { white-space:normal }
 }
+
+.entrance-layer {
+  position:fixed; inset:0; z-index:90; pointer-events:none;
+  display:grid; place-items:center; color:white;
+  font:900 50vh/1 Allo,sans-serif; letter-spacing:-.04em;
+}
+.entrance-layer:not(:empty):not(:has(.vinyl)) { padding-bottom:4vh }
+.entrance-layer .vinyl { position:static; transition:none }
+

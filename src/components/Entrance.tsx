@@ -114,6 +114,64 @@ function start(mode: string, signal: AbortSignal) {
     play(flash,[{scale:0,rotate:"-20deg"},{scale:1.5,rotate:"10deg",offset:.45},{scale:0,rotate:"30deg"}],420,1160,"ease-out");
     fade(1750);
   }
+  function wipe() {
+    const start = innerWidth + innerHeight + 40;
+    const layers = ["#0006","#ff375f","#ffc2cf"];
+    layers.forEach((color,index) => {
+      const layer = overlay("entrance-layer");
+      layer.style.background = color;
+      if (index === 1) layer.textContent = "hi.";
+      const slice = (edge: number) => {
+        const low = index === 1 ? 0 : edge - (index === 2 ? 190 : 0);
+        const high = edge + (index === 0 ? 22 : 0);
+        return {clipPath:`polygon(${low}px 0,${high}px 0,0 ${high}px,0 ${low}px)`};
+      };
+      play(layer,[slice(start),slice(-270)],1350,700,"cubic-bezier(.65,0,.25,1)");
+    });
+  }
+
+  function record() {
+    const vinyl = player.querySelector(".vinyl")!;
+    const disc = measure(vinyl);
+    const box = player.getBoundingClientRect();
+    const cx = innerWidth/2, cy = innerHeight/2;
+    const diameter = Math.min(480,cx*1.2,cy*1.2);
+    const stage = overlay("entrance-layer");
+    const copy = vinyl.cloneNode(true) as HTMLElement;
+    stage.append(copy);
+    const label = copy.querySelector("span")!;
+    label.style.animation = "none";
+    play(label,[{rotate:"0deg"},{rotate:"1440deg"}],2208,0,"cubic-bezier(.15,.55,.25,1)");
+    const large = {translate:"0px 0px",scale:diameter/disc.width};
+    const dock = {translate:position(disc.x-cx,disc.y-cy),scale:1};
+    play(copy,[
+      {...large,scale:0,easing:spring},
+      {...large,offset:.16},
+      {...large,offset:.74,easing:"cubic-bezier(.3,1.2,.4,1)"},
+      {...dock,offset:.96},dock
+    ],2300);
+    const full = {clipPath:"inset(0px 0px 0px 0px round 0px)"};
+    const clipped = {clipPath:`inset(${box.top}px ${innerWidth-box.right}px ${innerHeight-box.bottom}px ${box.left}px round 18px)`};
+    play(stage,[full,{...full,offset:.74,easing:"cubic-bezier(.3,1,.4,1)"},{...clipped,offset:.96},clipped],2300);
+    play(player,[{scale:.8,opacity:0},{scale:1,opacity:1}],414,1702,spring);
+    play(vinyl,[{opacity:0},{opacity:0}],2300);
+    [lead,...pair,article,sticker,...links].forEach((element,index) => {
+      const {x,y} = measure(element);
+      const dx = x-cx, dy = y-cy;
+      function arc(radius:number, angle:number) {
+        const rad = angle*Math.PI/180;
+        return position(radius*(dx*Math.cos(rad)-dy*Math.sin(rad))-dx,
+                        radius*(dy*Math.cos(rad)+dx*Math.sin(rad))-dy);
+      }
+      play(element,[
+        {translate:arc(0,0),scale:.04,rotate:"-300deg",opacity:0},
+        {translate:arc(.3,-150),scale:.3,rotate:"-170deg",opacity:1,offset:.33},
+        {translate:arc(.7,-60),scale:.7,rotate:"-55deg",offset:.68},
+        {translate:"0px 0px",scale:1,rotate:element === sticker ? "-6deg" : "0deg"}
+      ],950,380+index*130,"cubic-bezier(.3,.6,.35,1.25)");
+    });
+    fade(1500);
+  }
 
   function clear() {
     animations.forEach(animation => animation.cancel());
@@ -123,6 +181,8 @@ function start(mode: string, signal: AbortSignal) {
   signal.addEventListener("abort",clear,{once:true});
   try {
     if (mode === "quick") quick();
+    else if (mode === "sticker") wipe();
+    else if (mode === "record") record();
     else cannonball();
     Promise.allSettled(animations.map(animation => animation.finished)).then(clear);
   } catch (error) {
