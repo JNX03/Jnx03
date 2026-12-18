@@ -4,7 +4,7 @@ import JsonLd from "@/components/JsonLd";
 import EasterEgg from "@/components/EasterEgg";
 import { AWARDS, SITE, SOCIALS } from "@/lib/data";
 import "./globals.css";
-import "./portfolio.css";
+
 
 const thai = Noto_Sans_Thai({
   subsets: ["thai"],
