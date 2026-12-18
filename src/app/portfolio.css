@@ -103,7 +103,7 @@ html[data-theme=dark] .theme span:first-child, html:not([data-theme=dark]) .them
 }
 
 .home { display:grid; grid-template-columns:290px minmax(0,1fr); align-items:start; gap:56px; padding-top:48px }
-.profile { position:sticky; top:var(--offset,48px) }
+.profile { z-index:5; position:sticky; top:var(--offset,48px) }
 .sticker { height:156px; object-fit:contain; rotate:-6deg; margin-bottom:18px; filter:drop-shadow(0 1px 2px #0003); view-transition-name:portrait }
 .profile h1 { color:var(--fg); font-weight:780; font-size:26px; line-height:1.12; letter-spacing:-.015em }
 .intro { margin-top:12px; font-size:20px; line-height:1.62; letter-spacing:-.01em }
@@ -254,4 +254,3 @@ a.line:hover { background:var(--accent) }
 :lang(th) .job strong { white-space:normal }
 :lang(th) .latest h3, :lang(th) .profile h1, :lang(th) .title-block h1 { line-height:1.35 }
 @media(max-width:860px) { .profile { position:relative; top:auto } }
-
