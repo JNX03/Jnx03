@@ -194,6 +194,22 @@ function start(mode: string, signal: AbortSignal) {
 export default function Entrance() {
   useEffect(() => {
     const root = document.documentElement;
+    const rows = document.querySelectorAll<HTMLElement>("#earlier .line");
+    const follow = (event: PointerEvent) => {
+      if (event.pointerType === "touch") return;
+      const row = event.currentTarget as HTMLElement;
+      const box = row.getBoundingClientRect();
+      const x = event.clientX + (event.clientX + 328 < innerWidth ? 28 : -328);
+      const y = Math.min(innerHeight - 200, Math.max(8,event.clientY-94));
+      row.style.setProperty("--peek-x", x - box.left + "px");
+      row.style.setProperty("--peek-y", y - box.top + "px");
+    };
+    rows.forEach(row => row.addEventListener("pointermove",follow));
+    return () => rows.forEach(row => row.removeEventListener("pointermove",follow));
+  },[]);
+
+  useEffect(() => {
+    const root = document.documentElement;
     const mode = root.dataset.entrance;
     if (!mode) return;
     const controller = new AbortController();

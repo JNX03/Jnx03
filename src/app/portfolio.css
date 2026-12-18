@@ -42,7 +42,12 @@ html[data-theme=dark] .theme span:first-child, html:not([data-theme=dark]) .them
 .endbar kbd { display:none }
 @media(prefers-reduced-motion:no-preference) {
   @view-transition { navigation:auto }
-  ::view-transition-group(*) { animation-duration:.3s }
+  ::view-transition { pointer-events:none }
+  ::view-transition-group(*) { animation-duration:.3s; animation-timing-function:cubic-bezier(.3,1.18,.4,1) }
+  ::view-transition-group(root) { animation-duration:.2s; animation-timing-function:ease }
+  ::view-transition-old(*),::view-transition-new(*) { animation-duration:.2s }
+  .work-tile,.detail header { view-transition-class:tile }
+  ::view-transition-group(.tile) { overflow:clip; border-radius:18px }
 }
 
 .inner, .home { max-width:1128px; margin:auto; padding:24px 24px 0 }
@@ -116,7 +121,8 @@ a.line:hover { background:var(--accent) }
 .job { flex-wrap:wrap; row-gap:0; padding-block:7px 8px }
 .job small { flex-basis:100%; font-size:13px; line-height:1.4 }
 .job span { margin-left:auto; font-size:13px }
-.line img { position:absolute; z-index:3; left:45%; top:50%; translate:0 -50%; pointer-events:none; scale:0; rotate:8deg; border:5px solid var(--tone); border-radius:10px; box-shadow:0 10px 24px #0003; transition:scale .35s var(--spring),rotate .4s var(--spring) }
+.line img { position:absolute; z-index:3; left:var(--peek-x,45%); top:var(--peek-y,50%); transform-origin:left center; aspect-ratio:1.6; object-fit:cover; pointer-events:none; scale:0; rotate:8deg; border:5px solid var(--tone); border-radius:10px; box-shadow:0 10px 24px #0003; transition:scale .35s var(--spring),rotate .45s var(--spring) }
+.line:focus-visible img { translate:0 -50% }
 .line:is(:hover,:focus-visible) img { scale:1; rotate:-3deg }
 .feed section { transition:opacity .25s }
 .home:has(.intro a:first-child:is(:hover,:focus-visible)) .feed section:not(#building,#earlier),
@@ -137,8 +143,9 @@ a.line:hover { background:var(--accent) }
 @media(max-width:860px) {
   .home { grid-template-columns:minmax(0,1fr); gap:32px; padding-top:32px }
   .profile { position:static }
-  .line img { display:none }
+
 }
+@media(max-width:700px),(hover:none) { .line img { display:none } }
 @media(max-width:600px) {
   .home { padding-inline:20px }
   .pair,.latest { grid-template-columns:minmax(0,1fr) }
@@ -166,7 +173,7 @@ a.line:hover { background:var(--accent) }
 .player div { display:flex; justify-content:space-between; padding:16px 20px }
 .player button { cursor:pointer; font-weight:700 }
 
-.sticker { width:128px; display:block; cursor:grab; touch-action:none; position:relative; z-index:4; transition:scale .45s var(--spring),rotate .45s var(--spring) }
+.sticker { width:128px; display:block; cursor:grab; touch-action:none; position:relative; z-index:4; transition:scale .5s var(--spring),rotate .5s var(--spring),filter .2s }
 .sticker img { pointer-events:none; user-select:none; width:170px; max-width:none; margin:-16px 0 0 -26px; filter:drop-shadow(3px 0 white) drop-shadow(-3px 0 white) drop-shadow(0 3px white) drop-shadow(0 -3px white) }
 .sticker:active { cursor:grabbing; scale:1.08; filter:drop-shadow(0 12px 14px #0005) }
 @media(prefers-reduced-motion:reduce) {
@@ -212,4 +219,3 @@ a.line:hover { background:var(--accent) }
 }
 .entrance-layer:not(:empty):not(:has(.vinyl)) { padding-bottom:4vh }
 .entrance-layer .vinyl { position:static; transition:none }
-
