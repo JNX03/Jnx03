@@ -1,14 +1,15 @@
+import Latest from "@/components/Latest";
 import Sticker from "@/components/Sticker";
 import Record from "@/components/Record";
 import Image from "next/image";
 import Clock from "@/components/Clock";
 import Footer from "@/components/Footer";
 import { Tile } from "@/components/ProjectList";
-import { EXPERIENCE, PAGES, POSTS, SITE, SOCIALS } from "@/lib/data";
+import { EXPERIENCE, PAGES, SITE, SOCIALS } from "@/lib/data";
 import { showcase } from "@/lib/showcase";
 
 export default function Home() {
-  const post = POSTS[0];
+
   return (
     <div className="home">
       <aside className="profile">
@@ -39,13 +40,7 @@ export default function Home() {
         </section>
         <section id="writing">
           <h2 className="caption"><a href="/blog">Writing</a></h2>
-          <a className="latest" href={"/blog/"+post.slug}>
-            <div><span className="caption">Latest · {post.dateLabel}</span>
-              <h3>{post.title}</h3>
-              <p>Three days at WWDC26, from meeting Tim Cook to talking with Apple engineers.</p>
-            </div>
-            <Image src="/assets/blog/apple-park/tim-cook.webp" width={250} height={156} alt="Meeting Tim Cook at Apple Park" />
-          </a>
+          <Latest />
         </section>
         <section id="earlier">
           <h2 className="caption">More projects</h2>
@@ -70,5 +65,6 @@ export default function Home() {
     </div>
   );
 }
+
 
 

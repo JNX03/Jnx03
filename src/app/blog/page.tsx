@@ -1,5 +1,5 @@
 import SubPage from "@/components/SubPage";
-import { ItemList } from "@/components/ListPage";
+import Latest from "@/components/Latest";
 import JsonLd from "@/components/JsonLd";
 import { POSTS, SITE } from "@/lib/data";
 import { breadcrumbs, itemList, pageMeta } from "@/lib/seo";
@@ -38,8 +38,9 @@ const blog = {
 export default function Blog() {
   return (
     <SubPage current={PATH}>
-      <ItemList items={items} />
+      <Latest />
       <JsonLd data={[breadcrumbs(TITLE, PATH), itemList(TITLE, items), blog]} />
     </SubPage>
   );
 }
+

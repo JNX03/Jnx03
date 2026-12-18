@@ -174,3 +174,16 @@ a.line:hover { background:var(--accent) }
   .home *, .inner *, .vinyl span, .turntable:hover i { animation:none; transition:none }
 }
 
+
+.mast nav a[href="/blog"]:is([aria-current],:hover) { background:var(--yellow); color:#4a3300 }
+.mast nav a[href="/contact"]:is([aria-current],:hover) { background:var(--red) }
+.contents { position:fixed; top:35vh; left:calc(50% - 580px); width:175px; font-size:13px }
+.contents a { position:relative; display:block; padding-block:5px }
+.contents a:is([aria-current],:hover) { color:var(--fg) }
+.contents img { position:absolute; left:-32px; top:0 }
+.reading article h2 { scroll-margin-top:44px }
+.reading .post-head h1 { font-size:clamp(30px,5vw,44px); line-height:1.1; font-weight:800; letter-spacing:-.035em }
+.reading .post-day h2 { font-size:26px; font-weight:740 }
+.reading article .card-flush { border-radius:18px }
+@media(max-width:1250px) { .contents { display:none } }
+

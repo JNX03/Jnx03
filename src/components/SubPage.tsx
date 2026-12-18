@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
+import Contents from "./Contents";
 import Footer from "./Footer";
 import { SITE, PAGES } from "@/lib/data";
 
@@ -7,7 +8,7 @@ export default function SubPage({ current, children, detail = false }: {
   current?: string; children: ReactNode; detail?: boolean;
 }) {
   const page = PAGES.find(p => p.href === current);
-  const wide = !detail && (current === "/works" || current === "/blog");
+  const wide = !detail && current === "/works";
   return <div className="inner">
     <header className="mast">
       <a href="/" className="brand">
@@ -26,6 +27,7 @@ export default function SubPage({ current, children, detail = false }: {
         <h1>{current === "/works" ? "Work" : current === "/blog" ? "Writing" : page?.title}</h1>
         <p>{page?.sub}</p>
       </header>}
+      {detail && <Contents />}
       {children}
       <nav className="more-pages" aria-label="Explore">
         {PAGES.filter(p => p.href !== current).map(p => <a href={p.href} key={p.href}>{p.title}</a>)}
@@ -34,3 +36,4 @@ export default function SubPage({ current, children, detail = false }: {
     </div>
   </div>;
 }
+
