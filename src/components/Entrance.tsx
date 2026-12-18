@@ -193,7 +193,6 @@ function start(mode: string, signal: AbortSignal) {
 
 export default function Entrance() {
   useEffect(() => {
-    const root = document.documentElement;
     const rows = document.querySelectorAll<HTMLElement>("#earlier .line");
     const follow = (event: PointerEvent) => {
       if (event.pointerType === "touch") return;
