@@ -144,3 +144,25 @@ a.line:hover { background:var(--accent) }
   #building > .work-tile { height:320px }
 }
 
+
+.turntable { position:relative; margin-top:26px }
+.record-button { position:relative; overflow:hidden; border-radius:18px; width:100%; height:132px; padding:16px 18px; display:block; text-align:left; background:var(--surface); cursor:pointer; align-content:start }
+.record-button strong { display:block; font-size:19px; line-height:1.2; color:var(--fg); margin-top:5px }
+.vinyl { position:absolute; right:-60px; bottom:-75px; display:grid; place-items:center; width:188px; aspect-ratio:1; border-radius:50%; background:repeating-radial-gradient(#ff466d 0 5px,#d62450 6px 7px); border:4px solid #ff8da4; box-shadow:-7px 9px #ae103b; transition:translate .45s var(--spring) }
+.vinyl span { display:grid; place-items:center; width:68px; height:68px; padding:8px 0; border-radius:50%; background:var(--yellow); color:#732600; font-size:9px; letter-spacing:.08em; font-weight:800; animation:turn 5.4s linear infinite }
+.vinyl span:after { content:""; width:10px; height:10px; border-radius:50%; background:currentColor; margin-bottom:16px }
+.vinyl span:before { content:""; position:absolute; width:4px; height:16px; background:white; border-radius:2px; top:-51px }
+.record-button:hover .vinyl { translate:-14px -10px }
+.notes { position:absolute; pointer-events:none; right:54px; bottom:46px }
+.notes i { position:absolute; font:bold 25px system-ui; color:var(--blue); opacity:0 }
+.notes i:nth-child(2) { color:var(--purple); animation-delay:.6s !important }
+.notes i:last-child { color:var(--red); animation-delay:1.2s !important }
+.turntable:hover i { animation:float-note 1.8s infinite }
+@keyframes turn { to { rotate:360deg } }
+@keyframes float-note { 20%,70% {opacity:1} 45% {translate:-34px -65px; rotate:-18deg} 100% {translate:5px -150px; rotate:25deg} }
+.player { margin:auto; background:var(--surface); color:var(--fg); width:min(92vw,760px); border-radius:18px; overflow:hidden }
+.player::backdrop { background:#0009 }
+.player iframe { width:100%; aspect-ratio:16/9 }
+.player div { display:flex; justify-content:space-between; padding:16px 20px }
+.player button { cursor:pointer; font-weight:700 }
+

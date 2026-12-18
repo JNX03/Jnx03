@@ -1,3 +1,4 @@
+import Record from "@/components/Record";
 import Image from "next/image";
 import Clock from "@/components/Clock";
 import Footer from "@/components/Footer";
@@ -16,6 +17,7 @@ export default function Home() {
           I <a href="/works">build software</a>, do <a href="/research">research</a> and
           occasionally <a href="/blog">write</a> about it.
         </p>
+        <Record />
         <h2 className="caption">Experience</h2>
         {EXPERIENCE.map(e => {
           const Tag = e.href ? "a" : "div";
@@ -67,3 +69,4 @@ export default function Home() {
     </div>
   );
 }
+
