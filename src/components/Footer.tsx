@@ -11,6 +11,7 @@ export default function Footer({ bare = false, thai=false }: { bare?: boolean; t
           <a key={s.name} href={s.href} rel="me noreferrer">{s.name.toLowerCase()}</a>
         )}
         <a href="/atom.xml">rss</a>
+        <a className="webring" href="https://webring.wonderful.software#jnx03.xyz" title="วงแหวนเว็บ"><img src="/assets/webring.svg" alt="วงแหวนเว็บ" width={20} height={20} /></a>
         <Theme thai={thai} />
         <Search thai={thai} />
       </nav>
