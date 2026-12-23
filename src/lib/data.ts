@@ -114,8 +114,8 @@ export const PROJECTS: Project[] = [
     desc: "AI-driven assistive technology for the visually impaired, translating between print and Braille. CMKL AI Innovator 1st Place.",
     tags: ["AI", "Assistive", "Computer vision"],
     year: "2024",
-    shot: "/assets/works/eibraille.svg",
-    alt: "Line icon of an eye beside a braille cell, representing Eibraille's print-to-braille translation",
+    shot: "/assets/works/eibraille-cmkl.webp",
+    alt: "The Eibraille team receiving the CMKL AI Innovator Award 2024",
   },
   {
     title: "Dekport",
@@ -123,7 +123,7 @@ export const PROJECTS: Project[] = [
     tags: ["Startup", "Web", "Education"],
     year: "2024 - Now",
     href: "https://dekport.com",
-    shot: "/assets/works/dekport.webp",
+    shot: "/assets/works/dekport-home.webp",
     alt: "Screenshot of the DekPort.com homepage, an opportunity platform for Thai students",
   },
   {
@@ -132,8 +132,8 @@ export const PROJECTS: Project[] = [
     tags: ["Robotics", "Visualization", "FTC"],
     year: "Active",
     href: "https://github.com/GCMinerva/VingVis",
-    shot: "/assets/works/vingvis.webp",
-    alt: "GitHub repository card for GCMinerva/VingVis, a path-follower and robot management tool for FTC robotics",
+    shot: "/assets/works/vingvis-app.webp",
+    alt: "VingVis landing page, an autonomous path builder for FTC robots",
   },
   {
     title: "ThaiFlickKeyboard",
@@ -141,8 +141,8 @@ export const PROJECTS: Project[] = [
     tags: ["IME", "Thai", "Mobile"],
     year: "Active",
     href: "https://github.com/JNX03/ThaiFlickKeyboard",
-    shot: "/assets/works/thaiflickkeyboard.webp",
-    alt: "GitHub repository card for JNX03/ThaiFlickKeyboard, a flick-style keyboard layout for Thai",
+    shot: "/assets/works/padpim-keyboard.webp",
+    alt: "PadPim, the Thai flick keyboard, open on an Android phone",
   },
   {
     title: "Flowtake",

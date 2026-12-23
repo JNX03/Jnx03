@@ -13,10 +13,10 @@ const entries = [
 ];
 
 const photos = [
-  ["/assets/works/dekport.webp"],
+  ["/assets/works/dekport-home.webp"],
   ["/assets/blog/apple-park/tim-cook.webp", "/assets/works/neuralia-chapter.jpg", "/assets/works/syntaxia-level.png", "/assets/blog/apple-park/group-photo.webp"],
   [],
-  ["/assets/works/vingvis.webp"],
+  ["/assets/works/vingvis-app.webp"],
 ];
 const names = ["WWDC26 · Apple Park", "Neuralia · 2026", "Syntaxia · 2025", "WWDC26 · Distinguished Winners"];
 
