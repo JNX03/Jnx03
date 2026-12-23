@@ -104,7 +104,7 @@ html[data-theme=dark] .theme span:first-child, html:not([data-theme=dark]) .them
   .inner { padding-inline:20px }
 }
 
-.home { display:grid; grid-template-columns:290px minmax(0,1fr); align-items:start; gap:56px; padding-top:48px }
+.home { display:grid; grid-template-columns:290px minmax(0,1fr); align-items:start; gap:56px; padding-top:24px }
 .profile { z-index:5; position:sticky; top:var(--offset,48px) }
 .sticker { height:156px; object-fit:contain; rotate:-6deg; margin-bottom:18px; filter:drop-shadow(0 1px 2px #0003); view-transition-name:portrait }
 .profile h1 { color:var(--fg); font-weight:780; font-size:26px; line-height:1.12; letter-spacing:-.015em }
@@ -143,7 +143,8 @@ a.line:hover { background:var(--accent) }
 .availability { display:flex; gap:8px; justify-content:space-between; flex-wrap:wrap; margin-top:32px; font-size:14px }
 .availability a:before { content:""; display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:7px; background:var(--green) }
 @media(max-width:860px) {
-  .home { grid-template-columns:minmax(0,1fr); gap:32px; padding-top:32px }
+  .home { grid-template-columns:minmax(0,1fr); gap:32px; padding-top:24px }
+  .home .home-nav { margin-bottom:-8px }
   .profile { position:static }
 
 }
@@ -248,7 +249,7 @@ a.line:hover { background:var(--accent) }
 
 
 .language { display:inline-block; color:var(--fg); background:var(--surface); padding:6px 14px; border-radius:22px; font-size:14px; font-weight:650 }
-.profile .language { position:absolute; right:0; top:0 }
+.home .home-nav { grid-column:1/-1; justify-content:flex-end; margin-bottom:-32px }
 .language:hover { background:var(--yellow); color:#4a3300 }
 .home:lang(th), .inner:lang(th) { font-family:Allo,var(--font-thai),sans-serif; line-height:1.65 }
 :lang(th) .caption { font-size:13px; letter-spacing:0 }
