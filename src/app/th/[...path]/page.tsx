@@ -51,16 +51,6 @@ function Content({path}:{path:string}) {
   switch(path) {
     case "/works": return <>
       <ProjectList thai />
-      <section className="card card-prose">
-        <h2 className="ft">สื่อสำหรับนักเรียนจาก DekPort</h2>
-        <a className="tu" href="https://dekport.com/resources/competition-workbook">ดาวน์โหลดใบงานวางแผนการแข่งขัน</a>
-        <ul className="stack-sm">{[
-          ["business-case-competition-beginners","เริ่มต้นแข่งแก้ปัญหาธุรกิจ"],
-          ["project-competition-proposal-checklist","เตรียมข้อเสนอโครงงานและไฟล์ส่งประกวด"],
-          ["online-camp-hands-on-preparation","เตรียมตัวลงมือทำในค่ายออนไลน์"],
-          ["short-video-contest-production-checklist","เช็กลิสต์ผลิตคลิปสั้นส่งประกวด"],
-        ].map(([slug,label]) => <li key={slug}><a className="tu" href={"https://dekport.com/articles/"+slug}>{label}</a></li>)}</ul>
-      </section>
     </>;
     case "/awards": return <ItemList items={AWARDS.map((a,i) => ({title:a.title,meta:a.year,desc:recognition[i],href:a.href}))} />;
     case "/research": return <ItemList items={[
