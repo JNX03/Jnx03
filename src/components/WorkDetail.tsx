@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "@/components/StaticLink";
 import { PAPER } from "@/lib/data";
+import { HIGHLIGHTS } from "@/lib/highlights";
 import type { Work } from "@/lib/showcase";
 import { WorkTitle } from "./ProjectList";
 import SubPage from "./SubPage";
@@ -13,6 +14,7 @@ export default function WorkDetail({work,thai=false}: {work:Work;thai?:boolean})
       {work.shot && <Image src={work.shot} alt={work.alt ?? ""} width={1200} height={600} priority />}
       <h2 id="about">{thai ? "เกี่ยวกับผลงาน" : "About"}</h2>
       <p>{work.desc}</p>
+      {HIGHLIGHTS[work.slug] && <ul className="highlights">{HIGHLIGHTS[work.slug].map(([en,th]) => <li key={en}>{thai ? th : en}</li>)}</ul>}
       <p>{work.tags.join(" · ")}</p>
       {work.slug==="neuralia" && <div className="shots">
         <Image src="/assets/works/neuralia-two.jpg" width={960} height={540} alt="Neuralia · 2" />

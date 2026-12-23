@@ -261,6 +261,10 @@ a.line:hover { background:var(--accent) }
 @media(max-width:860px) { .profile { position:relative; top:auto } }
 .about-photos { columns:2; column-gap:12px; margin-top:28px }
 .about-photos img { width:100%; height:auto; border-radius:14px; margin-bottom:12px; break-inside:avoid }
+.activity-photos { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin-top:12px }
+.inner .activity-photos img, .activity-photos img { width:100%; height:auto; border-radius:14px; margin:0 }
+.highlights { list-style:disc; padding-left:20px; margin-block:14px }
+.highlights li { margin-block:6px }
 .playground { margin-top:8px }
 .playground canvas { display:block; width:100%; max-width:480px; aspect-ratio:1; margin:14px auto; background:var(--surface); border-radius:18px; touch-action:manipulation; cursor:crosshair }
 .playground p { text-align:center }

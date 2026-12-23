@@ -6,5 +6,5 @@ export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
 export default function Image() {
-  return renderOg("Recognition", "Nineteen awards across AI, robotics and software");
+  return renderOg("Recognition", "Awards and competitions across AI, robotics and software");
 }
