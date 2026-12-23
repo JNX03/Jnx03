@@ -21,8 +21,14 @@ export function Portfolio({thai=false}: {thai?:boolean}) {
   return (
     <div className="home" lang={thai ? "th" : "en"}>
       <Entrance />
+      <header className="mast home-nav">
+        <nav aria-label="Primary">
+          {["works","blog","contact"].map((path,i) =>
+            <Link key={path} href={prefix+"/"+path}>{(thai ? ["ผลงาน","บทความ","ติดต่อ"] : ["work","writing","contact"])[i]}</Link>)}
+          <Language />
+        </nav>
+      </header>
       <aside className="profile">
-        <Language />
         <Sticker />
         <h1>{thai ? SITE.thaiName : SITE.fullName}</h1>
         {thai ? <p className="intro">ผมชอบ <Link href="/th/works">สร้างซอฟต์แวร์</Link> ทำ <Link href="/th/research">วิจัย</Link> และ <Link href="/th/blog">เขียน</Link> เล่าสิ่งที่ได้เรียนรู้</p> : <p className="intro">
