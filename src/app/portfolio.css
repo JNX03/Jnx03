@@ -40,6 +40,8 @@ html[data-theme=dark] .theme span:first-child, html:not([data-theme=dark]) .them
 .endbar :is(a,button):hover { color:var(--fg) }
 .endbar .search-trigger { padding:0 }
 .endbar kbd { display:none }
+.endbar .webring { display:flex }
+:root[data-theme="dark"] .webring img { filter:invert(1) }
 @media(prefers-reduced-motion:no-preference) {
   @view-transition { navigation:auto }
   ::view-transition { pointer-events:none }
