@@ -68,7 +68,7 @@ export function Portfolio({thai=false}: {thai?:boolean}) {
         </section> : <section className="bio">
           <h2 className="caption"><a href="/about">About me</a></h2>
           <p>I’m a creative developer who builds a little of everything. My work spans AI, security research and accessibility, with design somewhere in the middle.</p>
-          <p>I run <a className="mention" href="https://dekport.com">Dekport<span aria-hidden="true">Dekport<Image src="/assets/works/dekport.webp" alt="" width={240} height={120} /></span></a> while finishing my final year at The Prince Royal’s College. Apple named me a <a className="mention" href="https://github.com/JNX03/Neuralia">Distinguished Winner<span aria-hidden="true">Neuralia<Image src="/assets/works/neuralia-chapter.jpg" alt="" width={240} height={135} /></span></a> of the Swift Student Challenge.</p>
+          <p>I run <a className="mention" href="https://dekport.com">Dekport<span aria-hidden="true">Dekport<Image src="/assets/works/dekport-home.webp" alt="" width={240} height={120} /></span></a> while finishing my final year at The Prince Royal’s College. Apple named me a <a className="mention" href="https://github.com/JNX03/Neuralia">Distinguished Winner<span aria-hidden="true">Neuralia<Image src="/assets/works/neuralia-chapter.jpg" alt="" width={240} height={135} /></span></a> of the Swift Student Challenge.</p>
           <p>When offline, I compete in FTC robotics and take photographs I never get around to sorting. As someone who reads far too many papers, I occasionally indulge in breaking things to see how they were built.</p>
         </section>}
         <section id="explore">
