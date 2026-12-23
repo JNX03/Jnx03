@@ -30,12 +30,13 @@ export const SOCIALS: Social[] = [
 /** Home-page index. Also drives the sitemap. */
 export const PAGES: { title: string; sub: string; href: string }[] = [
   { title: "Selected Works", sub: "Apps, research tools and projects in progress", href: "/works" },
-  { title: "Recognition", sub: "Nineteen awards across AI, robotics and software", href: "/awards" },
+  { title: "Recognition", sub: "Awards, competitions and camps across AI, robotics and software", href: "/awards" },
   { title: "Research", sub: "Ten published CVEs and a Zenodo paper", href: "/research" },
   { title: "Blog", sub: "Longer write-ups, starting with three days at Apple Park", href: "/blog" },
   { title: "About", sub: "The longer version, and a timeline", href: "/about" },
   { title: "Stack", sub: "What I actually build with", href: "/stack" },
   { title: "Contact", sub: "Email, and everywhere else I am", href: "/contact" },
+  { title: "Activities", sub: "Teaching, speaking, hosting and student leadership", href: "/activities" },
   { title: "Play", sub: "Draw some dots and train a tiny neural network", href: "/play" },
 ];
 
@@ -191,6 +192,12 @@ export const AWARDS: Award[] = [
     year: "2026",
   },
   {
+    title: "POSN Computer Olympiad",
+    place: "Camp 1",
+    sub: "Algorithms and competitive programming, Yupparaj Wittayalai centre",
+    year: "2026",
+  },
+  {
     title: "CMKL AI Innovator Award 2024",
     place: "1st Place",
     sub: "CMKL University, for Eibraille",
@@ -200,6 +207,12 @@ export const AWARDS: Award[] = [
     title: "MiT Moodeng AI Challenge",
     place: "Winner",
     sub: "MIT Media Lab, Track 3: AI for augmenting zoo keepers",
+    year: "2025",
+  },
+  {
+    title: "Asian Try Zero-G",
+    place: "Participant",
+    sub: "Proposing physics experiments for microgravity",
     year: "2025",
   },
   {
@@ -245,6 +258,18 @@ export const AWARDS: Award[] = [
     year: "2024",
   },
   {
+    title: "National Academic Test",
+    place: "Bronze Medal",
+    sub: "English, upper secondary level",
+    year: "2024",
+  },
+  {
+    title: "IYPT Thailand selection camp",
+    place: "Participant",
+    sub: "IPST online camp for the 37th International Young Physicists' Tournament",
+    year: "2024",
+  },
+  {
     title: "Kamalasai AI and Technology Championship",
     place: "Honorary Mention",
     sub: "8th national edition",
@@ -266,6 +291,12 @@ export const AWARDS: Award[] = [
     title: "Thailand ICT Awards",
     place: "Merit",
     sub: "National qualifier for APICTA",
+    year: "2023",
+  },
+  {
+    title: "Outstanding Student",
+    place: "Honoured",
+    sub: "The Prince Royal's College",
     year: "2023",
   },
   {

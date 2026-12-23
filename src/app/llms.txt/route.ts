@@ -1,3 +1,5 @@
+import { ACTIVITIES } from "@/lib/activities";
+import { CVE_INFO } from "@/lib/cves";
 import { AWARDS, CVES, PAGES, PAPER, PROJECTS, SITE, SOCIALS } from "@/lib/data";
 
 export const dynamic = "force-static";
@@ -18,9 +20,12 @@ ${PROJECTS.filter(p => p.desc !== "???").map(p => `- ${p.title}: ${p.desc}${p.hr
 ## Recognition
 ${AWARDS.map(a => `- ${a.year} ${a.title}: ${a.place} (${a.sub})`).join("\n")}
 
+## Activities
+${ACTIVITIES.map(a => `- ${a.date} ${a.en.title}: ${a.en.text}`).join("\n")}
+
 ## Research
 - ${PAPER.title}: ${PAPER.href}
-${CVES.map(id => `- ${id}: https://www.cve.org/CVERecord?id=${id}`).join("\n")}
+${CVES.map(id => `- ${id} (${CVE_INFO[id].product}, ${CVE_INFO[id].issue}, CVSS ${CVE_INFO[id].score}): https://www.cve.org/CVERecord?id=${id}`).join("\n")}
 
 ## Contact
 ${SOCIALS.map(s => `- ${s.name}: ${s.href}`).join("\n")}

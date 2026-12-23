@@ -4,6 +4,7 @@ const photos = [
   ["apple-park-laptop", 800, 1422, "Jean working on a laptop under a tree by the rainbow at Apple Park", "จีนนั่งใช้แล็ปท็อปใต้ต้นไม้ใกล้ซุ้มสายรุ้งที่ Apple Park"],
   ["moodeng-award", 615, 410, "Receiving the Moodeng AI Challenge Track 3 award", "รับรางวัล Track 3 ในงาน Moodeng AI Challenge"],
   ["ftc-inspire", 900, 599, "Team PRC-GC-Minerva with the FTC Inspire Award, 3rd place", "ทีม PRC-GC-Minerva กับรางวัล Inspire Award อันดับ 3"],
+  ["posn-camp", 900, 600, "Jean at POSN Computer Olympiad camp 1", "จีนในค่าย สอวน. คอมพิวเตอร์ ค่าย 1"],
   ["today-at-apple", 807, 605, "Jean at a Swift Student Challenge session at Apple", "จีนในกิจกรรม Swift Student Challenge ที่ Apple"],
 ] as const;
 
@@ -19,7 +20,10 @@ const copy = {
       ["INDEX", "An AI rehabilitation prototype for memory care: screening support, activity analysis, memory recall and VR Snoezelen therapy. A research project, not a medical device."],
       ["Moo Deng behaviour models", "Multi-task LSTM and vision models for pose, mood, hunger and movement prediction, without manual labels."],
       ["Kanitakorn", "An 8B Thai-focused language model, explored through continued pretraining and fine-tuning on a $100 compute budget."],
-      ["Eibraille", "As a team member I built the backend, AI features and a Thai-to-Braille translator."],
+      ["Eibraille", "As a team member I built the backend, AI features and a Thai-to-Braille translator. The team's project went on to further awards, including an ISEF Grand Award."],
+      ["Security", "Two to three years of bug bounty practice on HackerOne and Proofhacken before joining national CTFs: Thailand Cyber Top Talent in 2024 and the on-site final in 2025."],
+      ["English", "A four-week course at Brighton Language College in the UK, assessed at B1+."],
+      ["Leading and sharing", "Student Council in 2023, class committee in 2026, and a robotics workshop for younger students with GCMinerva."],
     ],
   },
   th: {
@@ -33,7 +37,10 @@ const copy = {
       ["INDEX", "ต้นแบบระบบ AI ฟื้นฟูด้านความจำ ช่วยคัดกรอง วิเคราะห์กิจกรรม ทบทวนความทรงจำ และบำบัดแบบ Snoezelen ผ่าน VR เป็นงานวิจัย ไม่ใช่เครื่องมือแพทย์"],
       ["โมเดลพฤติกรรมหมูเด้ง", "โมเดล LSTM แบบหลายงานและโมเดลภาพ สำหรับท่าทาง อารมณ์ ความหิว และการเคลื่อนไหว โดยไม่ต้องติดป้ายข้อมูลเอง"],
       ["คณิตกร (Kanitakorn)", "โมเดลภาษา 8B ที่เน้นภาษาไทย ทดลองเทรนต่อและปรับแต่งด้วยงบประมวลผล 100 ดอลลาร์"],
-      ["Eibraille", "ในฐานะสมาชิกทีม ผมพัฒนาระบบหลังบ้าน ความสามารถด้าน AI และตัวแปลภาษาไทยเป็นอักษรเบรลล์"],
+      ["Eibraille", "ในฐานะสมาชิกทีม ผมพัฒนาระบบหลังบ้าน ความสามารถด้าน AI และตัวแปลภาษาไทยเป็นอักษรเบรลล์ ต่อมาโครงงานของทีมได้รับรางวัลเพิ่มเติม รวมถึง Grand Award จาก ISEF"],
+      ["ความปลอดภัย", "ฝึกหาช่องโหว่บน HackerOne และ Proofhacken สองถึงสามปีก่อนแข่ง CTF ระดับประเทศ ได้แก่ Thailand Cyber Top Talent ปี 2024 และรอบชิงชนะเลิศปี 2025"],
+      ["ภาษาอังกฤษ", "เรียนสี่สัปดาห์ที่ Brighton Language College สหราชอาณาจักร ผลประเมินระดับ B1+"],
+      ["ผู้นำและการแบ่งปัน", "สภานักเรียนปี 2023 คณะกรรมการระดับชั้นปี 2026 และจัดเวิร์กช็อปหุ่นยนต์ให้รุ่นน้องกับทีม GCMinerva"],
     ],
   },
 };

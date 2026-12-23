@@ -2,6 +2,7 @@ import SubPage from "@/components/SubPage";
 import { ItemList } from "@/components/ListPage";
 import JsonLd from "@/components/JsonLd";
 import { CVES, PAPER } from "@/lib/data";
+import { CVE_INFO } from "@/lib/cves";
 import { breadcrumbs, itemList, pageMeta } from "@/lib/seo";
 
 const TITLE = "Research";
@@ -14,8 +15,8 @@ export const metadata = pageMeta({ title: TITLE, description: DESCRIPTION, path:
 const items = [
   ...CVES.map((id) => ({
     title: id,
-    desc: "Vulnerability disclosure, assigned and published",
-    meta: "MITRE",
+    desc: `${CVE_INFO[id].product}: ${CVE_INFO[id].issue}`,
+    meta: `CVSS ${CVE_INFO[id].score.toFixed(1)}`,
     href: `https://www.cve.org/CVERecord?id=${id}`,
   })),
   {

@@ -10,6 +10,8 @@ import WorkDetail from "@/components/WorkDetail";
 import SubPage from "@/components/SubPage";
 import AboutMore from "@/components/AboutMore";
 import Playground from "@/components/Playground";
+import Activities from "@/components/Activities";
+import { CVE_INFO } from "@/lib/cves";
 
 const article = {href:"/th/blog/apple-park",title:"สามวันที่ Apple Park ในฐานะ Distinguished Winner",sub:"บันทึกจาก WWDC26 วันที่ 7–9 มิถุนายน 2569"};
 const routes = [...thaiPages,article,...thaiWorks.map(w => ({href:w.path,title:w.title,sub:w.desc}))];
@@ -32,12 +34,13 @@ export async function generateMetadata({params}:Props) {
 const recognition = [
   "Distinguished Winner จากผลงาน Neuralia","หนึ่งในผู้ชนะ 350 คนทั่วโลกจากผลงาน Syntaxia",
   "หัวหน้าทีม อันดับ 24 จาก 410 ทีมในรอบคัดเลือก และอันดับ 1 ของทีมไทย",
-  "ชนะเลิศจากผลงาน Eibraille มหาวิทยาลัยซีเอ็มเคแอล","ชนะเลิศ Track 3 จาก MIT Media Lab",
-  "เข้ารอบ 20 ทีมสุดท้าย สำนักงานนวัตกรรมแห่งชาติ","ผ่านเข้ารอบระดับประเทศ จัดโดย NECTEC",
+  "ค่าย 1 ด้านอัลกอริทึมและการเขียนโปรแกรมแข่งขัน ศูนย์ยุพราชวิทยาลัย","ชนะเลิศจากผลงาน Eibraille มหาวิทยาลัยซีเอ็มเคแอล","ชนะเลิศ Track 3 จาก MIT Media Lab",
+  "ร่วมเสนอการทดลองฟิสิกส์ในสภาวะไร้น้ำหนัก","เข้ารอบ 20 ทีมสุดท้าย สำนักงานนวัตกรรมแห่งชาติ","ผ่านเข้ารอบระดับประเทศ จัดโดย NECTEC",
   "หนึ่งในสามทีมสุดท้ายของประเทศไทย","ติด 10 อันดับแรก ประเภทบุคคลระดับโรงเรียน","เข้ารอบสุดท้ายที่อินเดีย",
   "Inspire Award อันดับ 3 ทีม PRCGCMinerva Gen 3","Present Award ครั้งที่ 6 ของ JAXA บนสถานีอวกาศนานาชาติ",
+  "เหรียญทองแดง วิชาภาษาอังกฤษ ระดับมัธยมศึกษาตอนปลาย","ร่วมค่ายคัดเลือกตัวแทนประเทศไทยสำหรับ IYPT ครั้งที่ 37 โดย สสวท.",
   "รางวัลชมเชยระดับประเทศ ครั้งที่ 8","รางวัลเชิดชูเกียรติจากผลงาน Eibraille","รางวัล Merit ระดับนานาชาติ",
-  "รางวัล Merit รอบคัดเลือกระดับประเทศสำหรับ APICTA","อันดับ 3 ระดับประเทศ ครั้งที่ 7","เหรียญเงิน","รางวัลคุณภาพระดับประเทศ",
+  "รางวัล Merit รอบคัดเลือกระดับประเทศสำหรับ APICTA","นักเรียนผู้มีผลงานดีเด่น โรงเรียนปรินส์รอยแยลส์วิทยาลัย","อันดับ 3 ระดับประเทศ ครั้งที่ 7","เหรียญเงิน","รางวัลคุณภาพระดับประเทศ",
 ];
 const history = [
   "เริ่มเรียนที่โรงเรียนปรินส์รอยแยลส์วิทยาลัย ในโครงการ Gifted Computer และ Gifted Math",
@@ -54,7 +57,7 @@ function Content({path}:{path:string}) {
     </>;
     case "/awards": return <ItemList items={AWARDS.map((a,i) => ({title:a.title,meta:a.year,desc:recognition[i],href:a.href}))} />;
     case "/research": return <ItemList items={[
-      ...CVES.map(id => ({title:id,desc:"ระเบียนช่องโหว่ที่เผยแพร่แล้ว",meta:"CVE",href:"https://www.cve.org/CVERecord?id="+id})),
+      ...CVES.map(id => ({title:id,desc:CVE_INFO[id].product+" · "+CVE_INFO[id].th,meta:"CVSS "+CVE_INFO[id].score.toFixed(1),href:"https://www.cve.org/CVERecord?id="+id})),
       {title:"PadPim · แป้นพิมพ์สะบัดภาษาไทย",desc:"DOI "+PAPER.doi,meta:"Zenodo",href:PAPER.href},
     ]} />;
     case "/stack": return <ItemList items={STACK.map((s,i) => ({title:["ภาษาโปรแกรม","ปัญญาประดิษฐ์","เว็บ","Apple","เครื่องมือพัฒนา"][i],desc:s.items.join(", ")}))} />;
@@ -69,6 +72,7 @@ function Content({path}:{path:string}) {
       <ItemList items={TIMELINE.map((t,i) => ({title:history[i],desc:t.year}))} />
     </>;
     case "/blog": return <Latest thai />;
+    case "/activities": return <Activities thai />;
     case "/play": return <Playground thai />;
     default: return notFound();
   }
