@@ -56,7 +56,9 @@ const person = {
   name: SITE.fullName,
   alternateName: [SITE.name, SITE.nick, SITE.thaiName],
   url: SITE.url,
+  image: `${SITE.url}/assets/about/apple-park-laptop.webp`,
   email: SITE.email,
+  knowsLanguage: ["th", "en"],
   jobTitle: SITE.role,
   nationality: "Thai",
   address: { "@type": "PostalAddress", addressLocality: SITE.base, addressCountry: "TH" },
@@ -65,6 +67,8 @@ const person = {
   knowsAbout: [
     "Artificial intelligence",
     "Machine learning",
+    "Animal behaviour recognition",
+    "Large language models",
     "Security research",
     "Accessibility",
     "Swift",
@@ -89,11 +93,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning className={thai.variable}>
       <head>
         <link rel="preload" href="/fonts/allo.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <script dangerouslySetInnerHTML={{ __html: `
+        {/* data-cfasync stops Cloudflare Rocket Loader delaying this, which flashed the light theme. */}
+        <script data-cfasync="false" dangerouslySetInnerHTML={{ __html: `
           let mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
           try { mode = localStorage.getItem('theme') || mode } catch {}
           const root = document.documentElement;
           root.dataset.theme = mode;
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', mode === 'dark' ? '#1e1e1e' : '#fcfcfc');
           if (location.pathname === '/th' || location.pathname.startsWith('/th/')) root.lang = 'th';
           if (['/', '/th'].includes(location.pathname) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
             const requested = new URLSearchParams(location.search).get('entrance');

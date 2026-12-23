@@ -14,7 +14,7 @@ export function pageMeta({ title, description, path }: PageMeta): Metadata {
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: path, languages: { en: path, th: `/th${path}`, "x-default": path } },
     openGraph: {
       title: full,
       description,
