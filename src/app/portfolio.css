@@ -257,3 +257,11 @@ a.line:hover { background:var(--accent) }
 :lang(th) .job strong { white-space:normal }
 :lang(th) .latest h3, :lang(th) .profile h1, :lang(th) .title-block h1 { line-height:1.35 }
 @media(max-width:860px) { .profile { position:relative; top:auto } }
+.about-photos { columns:2; column-gap:12px; margin-top:28px }
+.about-photos img { width:100%; height:auto; border-radius:14px; margin-bottom:12px; break-inside:avoid }
+.playground { margin-top:8px }
+.playground canvas { display:block; width:100%; max-width:480px; aspect-ratio:1; margin:14px auto; background:var(--surface); border-radius:18px; touch-action:manipulation; cursor:crosshair }
+.playground p { text-align:center }
+.play-buttons { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:12px }
+.play-buttons button { cursor:pointer; padding:7px 15px; border-radius:24px; background:var(--surface); color:var(--fg); font-weight:650 }
+.play-buttons button[aria-pressed=true] { background:var(--fg); color:var(--bg) }

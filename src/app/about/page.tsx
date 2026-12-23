@@ -1,5 +1,6 @@
-﻿import SubPage from "@/components/SubPage";
+import SubPage from "@/components/SubPage";
 import JsonLd from "@/components/JsonLd";
+import AboutMore from "@/components/AboutMore";
 import Row from "@/components/Row";
 import { SITE, TIMELINE } from "@/lib/data";
 import { breadcrumbs, pageMeta } from "@/lib/seo";
@@ -31,6 +32,8 @@ export default function About() {
           comes next.
         </p>
       </div>
+
+      <AboutMore />
 
       <div className="card card-list">
         <div>

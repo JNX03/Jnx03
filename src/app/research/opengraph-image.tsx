@@ -1,4 +1,4 @@
-﻿import { renderOg, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
+import { renderOg, OG_SIZE, OG_CONTENT_TYPE } from "@/lib/og";
 
 export const alt = "Research — JNX03";
 export const dynamic = "force-static";
@@ -6,5 +6,5 @@ export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
 export default function Image() {
-  return renderOg("Research", "Seven published CVEs and a Zenodo paper");
+  return renderOg("Research", "Ten published CVEs and a Zenodo paper");
 }

@@ -8,6 +8,8 @@ import Latest from "@/components/Latest";
 import ProjectList from "@/components/ProjectList";
 import WorkDetail from "@/components/WorkDetail";
 import SubPage from "@/components/SubPage";
+import AboutMore from "@/components/AboutMore";
+import Playground from "@/components/Playground";
 
 const article = {href:"/th/blog/apple-park",title:"สามวันที่ Apple Park ในฐานะ Distinguished Winner",sub:"บันทึกจาก WWDC26 วันที่ 7–9 มิถุนายน 2569"};
 const routes = [...thaiPages,article,...thaiWorks.map(w => ({href:w.path,title:w.title,sub:w.desc}))];
@@ -22,16 +24,17 @@ export async function generateMetadata({params}:Props) {
   const page = routes.find(r => r.href === "/th"+path) ?? notFound();
   return {
     title:page.title,description:page.sub,
-    alternates:{canonical:page.href,languages:{en:path,th:page.href}},
+    alternates:{canonical:page.href,languages:{en:path,th:page.href,"x-default":path}},
     openGraph:{title:page.title,description:page.sub,locale:"th_TH",url:page.href},
   };
 }
 
 const recognition = [
   "Distinguished Winner จากผลงาน Neuralia","หนึ่งในผู้ชนะ 350 คนทั่วโลกจากผลงาน Syntaxia",
-  "ชนะเลิศจากผลงาน Eibraille มหาวิทยาลัยซีเอ็มเคแอล","ชนะเลิศการแข่งขัน AI ระดับประเทศ",
+  "หัวหน้าทีม อันดับ 24 จาก 410 ทีมในรอบคัดเลือก และอันดับ 1 ของทีมไทย",
+  "ชนะเลิศจากผลงาน Eibraille มหาวิทยาลัยซีเอ็มเคแอล","ชนะเลิศ Track 3 จาก MIT Media Lab",
   "เข้ารอบ 20 ทีมสุดท้าย สำนักงานนวัตกรรมแห่งชาติ","ผ่านเข้ารอบระดับประเทศ จัดโดย NECTEC",
-  "หนึ่งในสามทีมสุดท้ายของประเทศไทย","เข้ารอบสุดท้ายกับทีม Kernel","เข้ารอบสุดท้ายที่อินเดีย",
+  "หนึ่งในสามทีมสุดท้ายของประเทศไทย","ติด 10 อันดับแรก ประเภทบุคคลระดับโรงเรียน","เข้ารอบสุดท้ายที่อินเดีย",
   "Inspire Award อันดับ 3 ทีม PRCGCMinerva Gen 3","Present Award ครั้งที่ 6 ของ JAXA บนสถานีอวกาศนานาชาติ",
   "รางวัลชมเชยระดับประเทศ ครั้งที่ 8","รางวัลเชิดชูเกียรติจากผลงาน Eibraille","รางวัล Merit ระดับนานาชาติ",
   "รางวัล Merit รอบคัดเลือกระดับประเทศสำหรับ APICTA","อันดับ 3 ระดับประเทศ ครั้งที่ 7","เหรียญเงิน","รางวัลคุณภาพระดับประเทศ",
@@ -41,6 +44,7 @@ const history = [
   "เรียนภาษาที่ Brighton Language College ประเทศอังกฤษ ช่วงเดือนมีนาคมถึงเมษายน",
   "ได้รับรางวัลระดับนานาชาติครั้งแรกจาก APICTA","ก่อตั้ง Dekport และคว้ารางวัลชนะเลิศ CMKL จาก Eibraille",
   "ได้รับรางวัล Swift Student Challenge จาก Syntaxia","ได้รับรางวัล Distinguished Winner จาก Neuralia ระหว่างเรียนชั้น ม.6",
+  "บรรยายในงาน Today at Apple Iconsiam เป็นผู้ช่วยสอน Swift Camp เชียงใหม่ และจัดงาน Shipaton เชียงใหม่ร่วมกับ DekPort",
 ];
 
 function Content({path}:{path:string}) {
@@ -71,9 +75,11 @@ function Content({path}:{path:string}) {
     case "/about": return <>
       <p>ผมชื่อ{SITE.thaiName} เรียกผมว่าจีนก็ได้ครับ ผมอายุ {SITE.age} ปี อยู่ที่เชียงใหม่ เริ่มเขียนโปรแกรมมาก่อนที่จะเขียนเป็นเรื่องเป็นราวได้สักพักใหญ่</p>
       <p className="card">ผมอยากรู้ว่า AI ตัดสินใจอย่างไร ระบบพังตรงไหนได้บ้าง และจะออกแบบอย่างไรให้ทุกคนใช้ได้ คำถามพวกนี้พาผมไปทำ Eibraille, Dekport และแอปที่ส่งประกวด Swift Student Challenge ทั้งสองปี</p>
+      <AboutMore thai />
       <ItemList items={TIMELINE.map((t,i) => ({title:history[i],desc:t.year}))} />
     </>;
     case "/blog": return <Latest thai />;
+    case "/play": return <Playground thai />;
     default: return notFound();
   }
 }

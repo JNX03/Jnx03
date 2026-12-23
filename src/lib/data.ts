@@ -4,7 +4,7 @@ export const SITE = {
   thaiName: "ชวภณ เนติสิงหะ",
   nick: "Jean",
   role: "Creative developer",
-  age: 17,
+  age: 18,
   base: "Chiang Mai, Thailand",
   url: "https://jnx03.xyz",
   email: "contact@jnx03.xyz",
@@ -30,12 +30,13 @@ export const SOCIALS: Social[] = [
 /** Home-page index. Also drives the sitemap. */
 export const PAGES: { title: string; sub: string; href: string }[] = [
   { title: "Selected Works", sub: "Apps, research tools and projects in progress", href: "/works" },
-  { title: "Recognition", sub: "Eighteen awards across AI, robotics and software", href: "/awards" },
-  { title: "Research", sub: "Seven published CVEs and a Zenodo paper", href: "/research" },
+  { title: "Recognition", sub: "Nineteen awards across AI, robotics and software", href: "/awards" },
+  { title: "Research", sub: "Ten published CVEs and a Zenodo paper", href: "/research" },
   { title: "Blog", sub: "Longer write-ups, starting with three days at Apple Park", href: "/blog" },
   { title: "About", sub: "The longer version, and a timeline", href: "/about" },
   { title: "Stack", sub: "What I actually build with", href: "/stack" },
   { title: "Contact", sub: "Email, and everywhere else I am", href: "/contact" },
+  { title: "Play", sub: "Draw some dots and train a tiny neural network", href: "/play" },
 ];
 
 export type Row = {
@@ -60,7 +61,7 @@ export const EXPERIENCE: Row[] = [
   },
   {
     title: "Security research",
-    sub: "Seven published CVEs and disclosures",
+    sub: "Ten published CVEs and disclosures",
     meta: "2026",
     href: "/research",
   },
@@ -184,6 +185,12 @@ export const AWARDS: Award[] = [
     href: "https://github.com/JNX03/Syntaxia",
   },
   {
+    title: "Fizmat AI Olympiad (FAIO) 2026",
+    place: "Finalist",
+    sub: "Team leader, 24th of 410 teams in qualifying, first from Thailand",
+    year: "2026",
+  },
+  {
     title: "CMKL AI Innovator Award 2024",
     place: "1st Place",
     sub: "CMKL University, for Eibraille",
@@ -192,7 +199,7 @@ export const AWARDS: Award[] = [
   {
     title: "MiT Moodeng AI Challenge",
     place: "Winner",
-    sub: "National AI competition",
+    sub: "MIT Media Lab, Track 3: AI for augmenting zoo keepers",
     year: "2025",
   },
   {
@@ -215,8 +222,8 @@ export const AWARDS: Award[] = [
   },
   {
     title: "Thailand Cyber Talent 2025",
-    place: "Finalist",
-    sub: "Member of team Kernel",
+    place: "Top 10 Finalist",
+    sub: "Individual school category, national final",
     year: "2025",
   },
   {
@@ -289,6 +296,9 @@ export const CVES = [
   "CVE-2026-4607",
   "CVE-2026-5694",
   "CVE-2026-34891",
+  "CVE-2026-13378",
+  "CVE-2026-13425",
+  "CVE-2026-13440",
 ];
 
 export type TimelineEntry = {
@@ -327,6 +337,11 @@ export const TIMELINE: TimelineEntry[] = [
     year: "2026",
     title: "Distinguished Winner, and now",
     desc: "Apple's top tier for Neuralia. Currently in M.6, looking at what comes after.",
+  },
+  {
+    year: "2026",
+    title: "Passing it on",
+    desc: "Spoke at Today at Apple Iconsiam, was a teaching assistant at Swift Camp Chiang Mai and hosted Shipaton Chiang Mai with DekPort.",
   },
 ];
 

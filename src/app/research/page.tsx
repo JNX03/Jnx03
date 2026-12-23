@@ -1,4 +1,4 @@
-﻿import SubPage from "@/components/SubPage";
+import SubPage from "@/components/SubPage";
 import { ItemList } from "@/components/ListPage";
 import JsonLd from "@/components/JsonLd";
 import { CVES, PAPER } from "@/lib/data";
@@ -7,7 +7,7 @@ import { breadcrumbs, itemList, pageMeta } from "@/lib/seo";
 const TITLE = "Research";
 const PATH = "/research";
 const DESCRIPTION =
-  "Security research by Chawabhon Netisingha: seven published CVEs and a Zenodo publication.";
+  "Security research by Chawabhon Netisingha: ten published CVEs and a Zenodo publication.";
 
 export const metadata = pageMeta({ title: TITLE, description: DESCRIPTION, path: PATH });
 
