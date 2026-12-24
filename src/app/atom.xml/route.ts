@@ -1,4 +1,5 @@
-import { PROJECTS, SITE } from "@/lib/data";
+import { SITE } from "@/lib/data";
+import { showcase } from "@/lib/showcase";
 
 export const dynamic = "force-static";
 
@@ -17,10 +18,12 @@ function escapeXml(value: string): string {
 }
 
 export function GET() {
-  const entries = [...PROJECTS]
+  const entries = [...showcase]
     .sort((a, b) => yearOf(b.year) - yearOf(a.year))
     .map((p) => {
-      const link = p.href ?? `${SITE.url}/works`;
+      // Search Console reads this feed as a sitemap and rejects off-site URLs,
+      // so entries point at the project page rather than its GitHub repo.
+      const link = `${SITE.url}${p.path}`;
       const updated = `${yearOf(p.year)}-01-01T00:00:00Z`;
       return `
   <entry>
