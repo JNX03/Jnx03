@@ -1,10 +1,11 @@
 import Link from "@/components/StaticLink";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { AWARDS, CVES, PAPER, SITE, SOCIALS, STACK, TIMELINE } from "@/lib/data";
+import { AWARDS, CVES, PAPER, POSTS, SITE, SOCIALS, STACK, TIMELINE } from "@/lib/data";
 import { thaiPages, thaiWorks } from "@/lib/thai";
 import { ItemList } from "@/components/ListPage";
-import Latest from "@/components/Latest";
+import { AllPosts } from "@/components/Latest";
+import Vlog from "@/components/Vlog";
 import ProjectList from "@/components/ProjectList";
 import WorkDetail from "@/components/WorkDetail";
 import SubPage from "@/components/SubPage";
@@ -12,9 +13,14 @@ import AboutMore from "@/components/AboutMore";
 import Playground from "@/components/Playground";
 import Activities from "@/components/Activities";
 import { CVE_INFO } from "@/lib/cves";
+import { VLOGS } from "@/lib/vlogs";
 
 const article = {href:"/th/blog/apple-park",title:"สามวันที่ Apple Park ในฐานะ Distinguished Winner",sub:"บันทึกจาก WWDC26 วันที่ 7–9 มิถุนายน 2569"};
-const routes = [...thaiPages,article,...thaiWorks.map(w => ({href:w.path,title:w.title,sub:w.desc}))];
+const vlogRoutes = VLOGS.map(({slug}) => {
+  const post = POSTS.find(p => p.slug === slug)!;
+  return {href:"/th/blog/"+slug,title:post.th.title,sub:post.th.desc,image:post.image};
+});
+const routes: {href:string;title:string;sub:string;image?:string}[] = [...thaiPages,article,...vlogRoutes,...thaiWorks.map(w => ({href:w.path,title:w.title,sub:w.desc}))];
 type Props = {params: Promise<{path:string[]}>};
 
 export function generateStaticParams() {
@@ -27,7 +33,7 @@ export async function generateMetadata({params}:Props) {
   return {
     title:page.title,description:page.sub,
     alternates:{canonical:page.href,languages:{en:path,th:page.href,"x-default":path}},
-    openGraph:{title:page.title,description:page.sub,locale:"th_TH",url:page.href},
+    openGraph:{title:page.title,description:page.sub,locale:"th_TH",url:page.href,...(page.image ? {images:[page.image]} : {})},
   };
 }
 
@@ -71,7 +77,7 @@ function Content({path}:{path:string}) {
       <AboutMore thai />
       <ItemList items={TIMELINE.map((t,i) => ({title:history[i],desc:t.year}))} />
     </>;
-    case "/blog": return <Latest thai />;
+    case "/blog": return <AllPosts thai />;
     case "/activities": return <Activities thai />;
     case "/play": return <Playground thai />;
     default: return notFound();
@@ -110,6 +116,8 @@ export default async function ThaiPage({params}:Props) {
   const path = "/"+(await params).path.join("/");
   const work = thaiWorks.find(w => w.path === "/th"+path);
   if (work) return <WorkDetail work={work} thai />;
+  const vlog = VLOGS.find(v => "/blog/"+v.slug === path);
+  if (vlog) return <Vlog vlog={vlog} thai />;
   if (path === "/blog/apple-park") return <SubPage current="/blog" detail thai><ApplePark /></SubPage>;
   return <SubPage current={path} thai><Content path={path} /></SubPage>;
 }

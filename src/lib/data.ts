@@ -32,7 +32,7 @@ export const PAGES: { title: string; sub: string; href: string }[] = [
   { title: "Selected Works", sub: "Apps, research tools and projects in progress", href: "/works" },
   { title: "Recognition", sub: "Awards, competitions and camps across AI, robotics and software", href: "/awards" },
   { title: "Research", sub: "Ten published CVEs and a Zenodo paper", href: "/research" },
-  { title: "Blog", sub: "Longer write-ups, starting with three days at Apple Park", href: "/blog" },
+  { title: "Blog", sub: "Vlogs and longer write-ups from competitions, camps and Apple Park", href: "/blog" },
   { title: "About", sub: "The longer version, and a timeline", href: "/about" },
   { title: "Stack", sub: "What I actually build with", href: "/stack" },
   { title: "Contact", sub: "Email, and everywhere else I am", href: "/contact" },
@@ -394,15 +394,58 @@ export type Post = {
   /** ISO date, so the feed and sitemap can sort without re-parsing the label. */
   date: string;
   dateLabel: string;
+  /** One line for the card. */
+  short: string;
+  image: string;
+  th: { title: string; desc: string; dateLabel: string; short: string };
 };
 
+/** Newest first: the home page shows the first one. */
 export const POSTS: Post[] = [
+  {
+    slug: "posn-camp",
+    title: "Six years of exams to get into POSN computer camp",
+    desc: "Two weeks at POSN Computer Olympiad camp 1 in Chiang Mai: C++ until midnight, a midterm with a power cut, and a buddy who traced my Drive upload.",
+    date: "2026-12-29",
+    dateLabel: "December 2026",
+    short: "Two weeks of C++, one power cut, and a buddy who worked out who I was.",
+    image: "/assets/blog/posn-camp/stage.webp",
+    th: {
+      title: "สอบ สอวน. มา 6 ปี กว่าจะได้เข้าค่ายคอมตอน ม.6",
+      desc: "สองสัปดาห์ในค่าย 1 สอวน. คอมพิวเตอร์ ศูนย์โรงเรียนยุพราชวิทยาลัย เชียงใหม่ ทั้งเขียน C++ ถึงเที่ยงคืน สอบกลางค่ายที่ไฟดับ และบัดดี้ที่จับผมได้",
+      dateLabel: "ธันวาคม 2569",
+      short: "เขียน C++ สองสัปดาห์ ไฟดับกลางห้องสอบ แล้วก็โดนบัดดี้จับได้",
+    },
+  },
+  {
+    slug: "yuvai-india",
+    title: "I went to India alone to compete in AI, and lost",
+    desc: "The YUVAi 2026 final in New Delhi as a team of one: three slides, no sleep, five minutes on stage, and a walk around the India AI Impact Summit.",
+    date: "2026-12-27",
+    dateLabel: "December 2026",
+    short: "The YUVAi 2026 final in New Delhi, as a team of one with no sleep.",
+    image: "/assets/blog/yuvai-india/summit-gate.webp",
+    th: {
+      title: "เล่าประสบการณ์แข่งขัน YUVAi 2026 ที่ประเทศอินเดีย",
+      desc: "ไปแข่ง AI รอบสุดท้ายที่นิวเดลีแบบทีมคนเดียว สไลด์สามหน้า ไม่ได้นอน ห้านาทีบนเวที แล้วเดินดูงาน India AI Impact Summit 2026",
+      dateLabel: "ธันวาคม 2569",
+      short: "รอบสุดท้ายที่นิวเดลี ทีมผมมี 1 คน แล้วก็ไม่ได้นอน",
+    },
+  },
   {
     slug: "apple-park",
     title: "Distinguished Winner experience at Apple Park",
     desc: "Three days at Apple Park as one of fifty Swift Student Challenge Distinguished Winners: meeting Tim Cook, the WWDC26 keynote, and a room full of Apple engineers.",
     date: "2026-06-09",
     dateLabel: "June 2026",
+    short: "Three days at WWDC26, from meeting Tim Cook to talking with Apple engineers.",
+    image: "/assets/blog/apple-park/tim-cook.webp",
+    th: {
+      title: "สามวันที่ Apple Park ในฐานะ Distinguished Winner",
+      desc: "บันทึกจาก WWDC26 วันที่ 7–9 มิถุนายน 2569",
+      dateLabel: "มิถุนายน 2569",
+      short: "ตั้งแต่พบ Tim Cook ไปจนถึงการนำเสนอ Neuralia ให้ทีมวิศวกร Apple ฟังที่ WWDC26",
+    },
   },
 ];
 

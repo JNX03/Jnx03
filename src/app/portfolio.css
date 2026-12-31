@@ -140,6 +140,7 @@ a.line:hover { background:var(--accent) }
 .latest h3 { color:var(--fg); font-size:22px; font-weight:760; line-height:1.18; letter-spacing:-.01em; margin:8px 0 6px; text-wrap:balance }
 .latest img { width:100%; aspect-ratio:1.6; object-fit:cover; border-radius:8px; transform:rotate(2deg); transition:transform .45s var(--spring) }
 .latest:hover img { transform:rotate(-2deg) scale(1.05) }
+.posts { display:grid; gap:14px }
 .bio p { margin-bottom:12px; font-size:17px }
 .bio p a { color:var(--fg); text-decoration:underline var(--purple) 2px; text-underline-offset:3px }
 .availability { display:flex; gap:8px; justify-content:space-between; flex-wrap:wrap; margin-top:32px; font-size:14px }

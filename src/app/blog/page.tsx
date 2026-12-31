@@ -1,5 +1,5 @@
 import SubPage from "@/components/SubPage";
-import Latest from "@/components/Latest";
+import { AllPosts } from "@/components/Latest";
 import JsonLd from "@/components/JsonLd";
 import { POSTS, SITE } from "@/lib/data";
 import { breadcrumbs, itemList, pageMeta } from "@/lib/seo";
@@ -7,7 +7,7 @@ import { breadcrumbs, itemList, pageMeta } from "@/lib/seo";
 const TITLE = "Blog";
 const PATH = "/blog";
 const DESCRIPTION =
-  "Longer write-ups by Chawabhon Netisingha, starting with three days at Apple Park as a Swift Student Challenge Distinguished Winner.";
+  "Vlogs and write-ups by Chawabhon Netisingha: POSN computer camp, the YUVAi AI final in India, and three days at Apple Park.";
 
 export const metadata = pageMeta({ title: TITLE, description: DESCRIPTION, path: PATH });
 
@@ -38,7 +38,7 @@ const blog = {
 export default function Blog() {
   return (
     <SubPage current={PATH}>
-      <Latest />
+      <AllPosts />
       <JsonLd data={[breadcrumbs(TITLE, PATH), itemList(TITLE, items), blog]} />
     </SubPage>
   );
